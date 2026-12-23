@@ -27,8 +27,8 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 </style>
 </head>
 <body>
-<header><div class="topbar"><div><span class="brand">Peda<b>Flotta</b></span><span class="level">NIVEAU 0</span></div><nav class="navigation" aria-label="Autres simulateurs"><a href="index.html">Niveau 1</a></nav><div class="top-actions"><button class="header-button" id="helpBtn" aria-label="Hypothèses du modèle">?</button><button class="header-button reset" id="reset">↺ Recommencer</button></div></div></header>
-<main class="shell"><div class="head"><h1>L’art du lestage</h1><span class="depth-badge" id="depthBadge">Surface · 1,0 bar</span></div><div class="layout">
+<header><div class="topbar"><div><span class="brand">Peda<b>Flotta</b></span><span class="level">NIVEAU 0</span></div><nav class="navigation" aria-label="Autres simulateurs"><a href="index.html">Niveau 1</a></nav><div class="top-actions"><button class="header-button" id="helpBtn" aria-label="Mode d’emploi" title="Mode d’emploi">?</button><button class="header-button reset" id="reset">↺ Recommencer</button></div></div></header>
+<main class="shell"><div class="layout">
 <section class="card balance-card" aria-label="Balance et contributions">
 <div class="balance-head"><h2 class="section-title">Balance de Roberval</h2><small>kg éq.</small></div>
 <div class="equipment-bank" id="equipmentBank" aria-label="Équipements à ajouter"></div>
@@ -39,7 +39,14 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 </div></main>
 <div class="dock"><section class="dock-inner" aria-label="Réglages">
 <div class="settings-head"><div class="environment-controls"><button type="button" class="setting-chip" id="tab-depth" aria-pressed="false">Profondeur <span id="v-depth">0 m</span></button><button type="button" class="setting-chip" id="tab-water" aria-pressed="false">Milieu <span id="v-water">Eau douce</span></button></div><div class="selected-controls"><strong id="selectedName"></strong><button class="prev" id="removeSelected" type="button" hidden>Retirer</button><button class="prev" id="closeSettings" type="button" hidden aria-label="Fermer le réglage">×</button></div></div><div id="panels" hidden></div></section></div>
-<dialog id="help"><button class="close" id="closeHelp">Fermer</button><h2>Hypothèses du modèle</h2><p>La balance compare les <strong>contributions apparentes</strong> (en kg équivalents). Positif = flottabilité vers la surface ; négatif = vers le fond. Le corps sans poumons a par hypothèse un poids apparent de 2 kg en eau douce, soit une flottabilité de −2,0 kg. Le corps et les poumons constituent le point de départ fixe, avant l’ajout de l’équipement. Les masses affichées sont arrondies au dixième de kg. Les poumons sont présents dès le départ, avec 3 L d’air immobile, soit +3,0 kg en eau douce. Le bloc vide est distinct de la masse d’air embarquée.</p><p>Le volume émergé, si le bilan B est positif, vaut B/ρ. La silhouette est découpée en zones de volume conventionnel, de la tête aux pieds. Le corps de référence sans poumons a un volume de 72 L (75 L avec 3 L d’air) et la tête un volume de 3 L réparti uniformément sur sa hauteur. Au départ, avec les poumons à 3 L, le bilan vaut +1,0 kg en eau douce et un tiers de la tête émerge. Le modèle dynamique résout m·a = −g·(B − ρ·V émergé) − k·v, dans un axe vertical orienté vers le bas, avec une inertie conventionnelle de 75 kg et un freinage visqueux. Quand le bilan est négatif, le plongeur accélère progressivement vers le fond ; lorsque le bilan redevient positif, il remonte progressivement. La profondeur d’essai reste une commande distincte de cette représentation.</p><p>Pression pédagogique : P = 1 + profondeur / 10 (bar absolus). Combinaison : Shorty 1 L, 3 mm 3 L, 5 mm 6 L, 7 mm 9 L en surface ; V = V₀ × (1/3 + 2/(3P)), soit V₀/2 à 30 m. Gilet : P × V = constante à quantité d'air constante ; capacité 20 L, excès d’air purgé à la remontée. Poumons : la respiration est initialement bloquée à 3 L. Un appui sur le graphique démarre ou arrête la respiration au volume instantané. La molette, les flèches haut/bas ou un glissement vertical règlent le niveau : 1,5 L (respiration basse), 3 L (normale), 4,5 L (haute), avec une amplitude de ±0,5 L en mouvement. Changer de niveau conserve l’état bloqué ou actif.</p><p>Milieux : eau douce (1,000 kg/L), eau de mer (1,025 kg/L), mer Rouge (1,040 kg/L, valeur pédagogique). En eau salée, correction de poussée sur le corps (72 L sans poumons), le bloc (17 L extérieurs estimés pour un bloc de 15 L intérieurs) et les volumes additionnels. Masse d’air = 15 L × pression (bar) × 0,0012 kg/L, soit de 0,9 à 3,6 kg entre 50 et 200 bar (modèle de gaz parfait simplifié). Les accessoires et le lest sont saisis en kg équivalents apparents. La combinaison est assimilée à un volume de flottabilité nette équivalent. La sustentation représente une poussée de palmage conventionnelle de +3 kg équivalents, pas une flottabilité hydrostatique. Modèle didactique, sans recommandation de lestage réel.</p><p>Plages : diapositive « L’art du lestage », Jacques Honvault (03/12/2026). Principes physiques : <a href="https://peche.ffessm.fr/uploads/media/default/0001/10/583fedf314cf1dedc741b898fa0e807459cba979.pdf#page=9" target="_blank" rel="noopener">FFESSM — lois physiques</a> ; <a href="https://codep01.ffessm.fr/IMG/pdf/flottabilite_pgp_2017.pdf#page=13" target="_blank" rel="noopener">FFESSM — bilan de forces</a>.</p></dialog>
+<dialog id="help"><button class="close" id="closeHelp">Fermer</button><h2>Mode d’emploi</h2>
+<p><strong>1. Équiper le plongeur.</strong> Touchez un équipement au-dessus de la balance pour le déposer sur un plateau. Touchez sa case sur la balance pour modifier son réglage ou le retirer.</p>
+<p><strong>2. Lire la balance.</strong> À gauche, ce qui fait flotter ; à droite, ce qui fait couler. La valeur principale est la contribution en kg équivalents. Les totaux et l’aiguille indiquent le déséquilibre.</p>
+<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur d’essai / volume en surface.</li><li>Gilet : volume à la profondeur d’essai / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air disponible / capacité maximale à 200 bar, tous deux ramenés à la pression ambiante. La case du bloc vide indique sa capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
+<p><strong>3. Poumons.</strong> Touchez le graphique pour démarrer ou bloquer la respiration. Avec la molette ou un glissement vertical, choisissez le niveau bas, normal ou haut. Vers le haut : davantage d’air ; vers le bas : moins d’air.</p>
+<p><strong>4. Profondeur et milieu.</strong> Utilisez les deux commandes du bandeau inférieur pour modifier la profondeur ou le type d’eau. Le gilet et la combinaison se compriment à la descente.</p>
+<p><strong>5. Sustentation.</strong> Touchez « Sustentation » pour activer le palmage, puis de nouveau pour le désactiver. Observez la remontée ou la descente progressive selon le bilan.</p>
+<p><a href="niveau0-modele.md" target="_blank" rel="noopener">Hypothèses du modèle (Markdown)</a></p></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));const fr=(x,n=1)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n});const signed=(x,n=1)=>Math.abs(x)<.5*10**(-n)?fr(0,n):(x>0?'+':'−')+fr(Math.abs(x),n);
@@ -65,6 +72,17 @@ const gasMass=(bar=s.gas)=>TANK_INTERNAL_L*bar*AIR_DENSITY_KG_L;
 function pressure(depth=s.depth){return 1-depth/10}function compression(depth=s.depth){return 1/3+2/(3*pressure(depth))}function bcdVolume(){return clamp(s.bcdQuantity/pressure(),0,20)}
 function changeDepth(d){s.depth=clamp(d,-30,0);s.bcdQuantity=Math.min(s.bcdQuantity,20*pressure());update()}
 function contribution(k){switch(k){case 'body':return -BODY_APPARENT_WEIGHT_KG+(s.rho-1)*BODY_VOLUME_L;case 'lung':return s.lung*s.rho;case 'suit':return s.suit*compression()*s.rho;case 'tank':return -s.tank+(s.rho-1)*TANK_EXTERNAL_L;case 'gas':return -gasMass();case 'accessories':return -s.accessories;case 'ballast':return -s.ballast;case 'bcd':return bcdVolume()*s.rho;case 'lift':return LIFT_KG;default:return 0}}
+function detailVolumes(key){
+ const pair=(a,b,n=1)=>fr(a,n)+'/'+fr(b,n)+' L';
+ switch(key){
+  case 'lung':return {text:fr(s.lung,1)+' L',label:'Volume pulmonaire instantané'};
+  case 'suit':return {text:pair(s.suit*compression(),s.suit),label:'Volume à la profondeur / volume de surface'};
+  case 'bcd':return {text:pair(bcdVolume(),s.bcdQuantity),label:'Volume à la profondeur / air injecté équivalent surface'};
+  case 'tank':return {text:fr(TANK_INTERNAL_L,0)+' L',label:'Capacité intérieure du bloc'};
+  case 'gas':return {text:pair(TANK_INTERNAL_L*s.gas/pressure(),TANK_INTERNAL_L*200/pressure(),0),label:'Volume d’air disponible / capacité maximale à la pression ambiante'};
+  default:return null;
+ }
+}
 function totals(){const entries=components.filter(c=>has(c.key)).map(c=>({...c,m:contribution(c.key)}));return {entries,up:entries.reduce((a,e)=>a+Math.max(0,e.m),0),down:entries.reduce((a,e)=>a+Math.max(0,-e.m),0)}}
 // Piecewise volume/height relation in body coordinates; head volume fixed at 3 L (0..30).
 function volumeBands(){const suit=has('suit')?s.suit*compression():0,tank=has('tank')?TANK_EXTERNAL_L:0,gilet=has('bcd')?bcdVolume():0;
@@ -123,9 +141,9 @@ function bindBreathingControls(){
 function breathingVolume(center,elapsed){return center+BREATH_AMPLITUDE*Math.sin(elapsed*2*Math.PI/BREATH_PERIOD_MS)}
 function update(announce=true){const t=totals(),diff=t.up-t.down,im=immersion(diff);const type=diff<-.005?'down':diff>.005?'up':'neutral';
  $('upTotal').innerHTML=fr(t.up,1)+' <span>kg éq.</span>';$('downTotal').innerHTML=fr(t.down,1)+' <span>kg éq.</span>';$('status').dataset.type=type;$('net').dataset.type=type;$('statusIcon').textContent=type==='neutral'?'=':type==='up'?'↑':'↓';$('statusTitle').textContent=type==='neutral'?'Équilibre':type==='up'?'Flottabilité positive':'Flottabilité négative';$('statusText').textContent=type==='neutral'?'Les contributions se compensent.':type==='up'?'Le plongeur flotte.':'Le plongeur coule.';$('net').textContent=signed(diff)+' kg';$('diverSummary').dataset.type=type;
- const depthText=(s.depth===0?'0':String(s.depth).replace('-','−'))+' m';$('depthOut').textContent=depthText;$('depth').value=s.depth;$('pressure').textContent=fr(pressure())+' bar';$('compression').textContent=fr(compression()*100,0)+' %';$('ascend').disabled=s.depth>=0;$('descend').disabled=s.depth<=-30;$('v-depth').textContent=depthText;$('depthBadge').textContent=(s.depth===0?'Surface':depthText)+' · '+fr(pressure())+' bar';
+ const depthText=(s.depth===0?'0':String(s.depth).replace('-','−'))+' m';$('depthOut').textContent=depthText;$('depth').value=s.depth;$('pressure').textContent=fr(pressure())+' bar';$('compression').textContent=fr(compression()*100,0)+' %';$('ascend').disabled=s.depth>=0;$('descend').disabled=s.depth<=-30;$('v-depth').textContent=depthText;
  const graphButton=$('breathGraphButton'),mode=currentBreathMode();const graphLabel=mode.label+' — '+(s.breathing?'en cours. Appuyer pour bloquer':'bloquée. Appuyer pour respirer')+'. Molette ou glissement vertical : changer le niveau.';if(graphButton.getAttribute('aria-label')!==graphLabel){graphButton.setAttribute('aria-label',graphLabel);graphButton.setAttribute('aria-pressed',String(s.breathing));graphButton.title=graphLabel}const medium=WATER_OPTIONS.find(w=>w.rho===s.rho)||WATER_OPTIONS[0];for(const w of WATER_OPTIONS)$('water-'+w.id).checked=w.rho===s.rho;$('rho').textContent='Masse volumique : '+fr(s.rho,3)+' kg/L';$('v-water').textContent=medium.label;
- for(const c of adjustable){const active=has(c.key),button=$('add-'+c.key),hit=$('hit-'+c.key);button.disabled=active&&c.key!=='lift';button.classList.toggle('added',active&&c.key!=='lift');button.setAttribute('aria-pressed',String(active));hit.hidden=!active;hit.setAttribute('aria-pressed',String(s.selected===c.key));hit.title='Régler '+c.name;$('panel-'+c.key).hidden=s.selected!==c.key;const e=$('s-'+c.key);if(e){const value=c.key==='bcd'?bcdVolume():s[c.key];e.value=value;$('o-'+c.key).textContent=fr(value,c.digits??1)+' '+c.unit}}
+ for(const c of adjustable){const active=has(c.key),button=$('add-'+c.key),hit=$('hit-'+c.key);button.disabled=active&&c.key!=='lift';button.classList.toggle('added',active&&c.key!=='lift');button.setAttribute('aria-pressed',String(active));hit.hidden=!active;hit.setAttribute('aria-pressed',String(s.selected===c.key));const detail=detailVolumes(c.key);hit.title='Régler '+c.name+(detail?' · '+detail.label+' : '+detail.text:'');$('panel-'+c.key).hidden=s.selected!==c.key;const e=$('s-'+c.key);if(e){const value=c.key==='bcd'?bcdVolume():s[c.key];e.value=value;$('o-'+c.key).textContent=fr(value,c.digits??1)+' '+c.unit}}
  for(let i=0;i<SUIT_OPTIONS.length;i++)$('suit-'+i).checked=s.suit===SUIT_OPTIONS[i].litres;$('o-suit').textContent=fr(s.suit,0)+' L en surface';
  $('panels').hidden=s.selected===null;for(const k of ['depth','water']){$('tab-'+k).classList.toggle('active',s.selected===k);$('tab-'+k).setAttribute('aria-pressed',String(s.selected===k));$('panel-'+k).hidden=s.selected!==k}
  const selected=adjustable.find(c=>c.key===s.selected);$('selectedName').textContent=selected?selected.name:'';$('removeSelected').hidden=!selected;$('closeSettings').hidden=s.selected===null;
@@ -155,11 +173,18 @@ function draw(){
  for(const a of [-dialA,0,dialA]){const angle=a-Math.PI/2,inner=needleR-(a===0?6:4);line(ctx,cx+Math.cos(angle)*inner,y0+Math.sin(angle)*inner,cx+Math.cos(angle)*(needleR+2),y0+Math.sin(angle)*(needleR+2),a<0?'#007b9e':a>0?'#ac4c29':'#34566a',a===0?1.8:1.4)}
  line(ctx,cx,y0,cx-Math.sin(tilt)*(needleR-2),y0-Math.cos(tilt)*(needleR-2),'#193f54',compact?2.5:3.6);circle(ctx,cx,y0,compact?5:7,'#cedee6',dark);circle(ctx,cx,y0,2,dark);circle(ctx,cx,y0+sep,compact?3:5,'#cedee6',dark);
  // Zero-value elements (e.g. empty BCD) stay on a tray and remain clickable.
- const l=canvasState.entries.filter(e=>e.m>=0),r=canvasState.entries.filter(e=>e.m<0),maxRow=Math.max(l.length,r.length,1),available=Math.min(yL,yR)-trayOffset-8,gap=compact?2:3,boxH=Math.max(5,Math.min(compact?24:34,(available-3)/maxRow-gap)),fs=Math.max(6,Math.min(compact?11:15,boxH*.58));
+ const l=canvasState.entries.filter(e=>e.m>=0),r=canvasState.entries.filter(e=>e.m<0),maxRow=Math.max(l.length,r.length,1),available=Math.min(yL,yR)-trayOffset-8,gap=compact?2:3,boxH=Math.max(5,Math.min(compact?30:40,(available-3)/maxRow-gap)),fs=Math.max(6,Math.min(compact?11:15,boxH*.58));
  function stack(entries,x,y,up){
   const left=x-trayW/2+2,bw=trayW-4;let cursor=y-trayOffset-4;const fill=up?'#d9f3fa':'#fce5d8',border=up?'#86cce1':'#edb08f',color=up?'#006c8a':'#a34827';
   for(const e of entries){cursor-=boxH;const drop=dropTimes.get(e.key),elapsed=drop===undefined?1:clamp((performance.now()-drop)/300,0,1),yy=Math.max(0,cursor-(1-elapsed)**2*Math.min(55,Math.max(0,cursor)));if(elapsed===1)dropTimes.delete(e.key);const selected=s.selected===e.key;rr(ctx,left,yy,bw,boxH,4,fill,selected?'#155f7b':border);if(selected){ctx.strokeStyle='#155f7b';ctx.lineWidth=1.8;ctx.strokeRect(left+1,yy+1,bw-2,Math.max(1,boxH-2))}
-   const value=fr(Math.abs(e.m),1),label=compact?e.tiny:e.short;ctx.font='700 '+fs+'px system-ui';const valueW=ctx.measureText(value).width,availableName=bw-valueW-9;let name=label;while(name.length>2&&ctx.measureText(name).width>availableName)name=name.slice(0,-1);text(ctx,name,left+4,yy+boxH/2,'650 '+fs+'px system-ui',color,'left');text(ctx,value,left+bw-4,yy+boxH/2,'750 '+fs+'px system-ui',color,'right');
+   const value=fr(Math.abs(e.m),1),label=compact?e.tiny:e.short,detail=detailVolumes(e.key),twoLines=!!detail&&boxH>=19;
+   const nameY=twoLines?yy+boxH*.29:yy+boxH/2;
+   let fontSize=twoLines?Math.min(fs,Math.max(7,boxH*.38)):fs;
+   ctx.font='700 '+fontSize+'px system-ui';const valueW=ctx.measureText(value).width,availableName=bw-valueW-9;let name=label;
+   if(detail&&!twoLines){const extra=' '+detail.text;while(name.length>2&&ctx.measureText(name+extra).width>availableName)name=name.slice(0,-1);if(ctx.measureText(name+extra).width<=availableName)name+=extra;else{let f=fontSize;while(f>6&&ctx.measureText(name+extra).width>availableName){f-=.5;ctx.font='700 '+f+'px system-ui'}if(ctx.measureText(name+extra).width<=availableName){fontSize=f;name+=extra}}}
+   while(name.length>2&&ctx.measureText(name).width>availableName)name=name.slice(0,-1);
+   text(ctx,name,left+4,nameY,'650 '+fontSize+'px system-ui',color,'left');text(ctx,value,left+bw-4,nameY,'750 '+fontSize+'px system-ui',color,'right');
+   if(twoLines){let dSize=Math.min(compact?10:12,Math.max(7,boxH*.32));ctx.font='600 '+dSize+'px system-ui';while(dSize>6&&ctx.measureText(detail.text).width>bw-8){dSize-=.5;ctx.font='600 '+dSize+'px system-ui'}text(ctx,detail.text,left+4,yy+boxH*.76,'600 '+dSize+'px system-ui',color,'left')}
    if(e.key!=='body'&&e.key!=='lung'){const hit=$('hit-'+e.key);hit.style.left=left+'px';hit.style.top=yy+'px';hit.style.width=bw+'px';hit.style.height=boxH+'px'}cursor-=gap;
   }
  }
@@ -169,15 +194,16 @@ function draw(){
 // Technical illustration, drawn in layers so each equipment item appears when added.
 function drawHuman(c,scale,x,y,now=performance.now()){
  c.save();c.translate(x,y);c.scale(scale,scale);
- const suit=has('suit'),tank=has('tank'),air=has('gas'),access=has('accessories'),ballast=has('ballast'),bcd=has('bcd'),fins=access||has('lift')||equipment.some(e=>has(e.key)),kick=has('lift')&&!reduceMotion?Math.sin(now*2*Math.PI/1350)*.20:0;
+ const suit=has('suit'),shorty=suit&&s.suit===1,fullSuit=suit&&!shorty,tank=has('tank'),air=has('gas'),access=has('accessories'),ballast=has('ballast'),bcd=has('bcd'),fins=access||has('lift')||equipment.some(e=>has(e.key)),kick=has('lift')&&!reduceMotion?Math.sin(now*2*Math.PI/1350)*.20:0;
  const skin='#d7a47f',skinLight='#f0c6a5',skinShade='#ad7859',neop='#173e54',seam='#487c92',trunks='#d85c37',outline=suit?'#102f40':'#ba8564',inflation=bcd?bcdVolume()/20:0;
  const fillPath=(fill,stroke,width,fn)=>{c.beginPath();fn(c);c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}};
  const ellipse=(x,y,rx,ry,fill,stroke)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.85;c.stroke()}};
  const chest=clamp((s.lung-3)*.65,-1.3,1.3);
- const skinOrSuit=suit?neop:skin;
+ const skinOrSuit=suit?neop:skin,limbOutline=fullSuit?'#102f40':'#ba8564';
+ const shortyCuff=(edge,fill)=>{if(!shorty)return;c.save();c.clip();c.fillStyle=fill;c.fillRect(-65,-15,130,edge+15);line(c,-65,edge-1,65,edge-1,'#487c92',1.1);c.restore()};
  // The diver is turned about 35 degrees toward the left. The back is to the right of the page.
  // Far arm behind the torso.
- fillPath(suit?'#102c3e':'#bf8967',outline,.9,p=>{p.moveTo(-18,42);p.quadraticCurveTo(-28,44,-29,56);p.lineTo(-34,85);p.quadraticCurveTo(-35,95,-30,105);p.lineTo(-24,103);p.lineTo(-25,85);p.lineTo(-17,58);p.quadraticCurveTo(-14,50,-18,42)});
+ fillPath(fullSuit?'#102c3e':'#bf8967',limbOutline,.9,p=>{p.moveTo(-18,42);p.quadraticCurveTo(-28,44,-29,56);p.lineTo(-34,85);p.quadraticCurveTo(-35,95,-30,105);p.lineTo(-24,103);p.lineTo(-25,85);p.lineTo(-17,58);p.quadraticCurveTo(-14,50,-18,42)});shortyCuff(61,'#102c3e');
  fillPath('#c79572',skinShade,.7,p=>{p.moveTo(-31,102);p.lineTo(-25,101);p.lineTo(-24,111);p.quadraticCurveTo(-25,116,-30,113);p.lineTo(-33,108)});
  // Cylinder sits behind the near shoulder, but its full right side and valve remain visible.
  if(tank){
@@ -192,15 +218,15 @@ function drawHuman(c,scale,x,y,now=performance.now()){
  if(bcd){fillPath('#385d72','#142e3c',1.1,p=>{p.moveTo(13,40);p.quadraticCurveTo(25,41,29+8*inflation,55);p.quadraticCurveTo(36+7*inflation,73,30+6*inflation,92);p.quadraticCurveTo(24,103,10,100);p.lineTo(6,84);p.lineTo(9,53)});line(c,24,51,27+5*inflation,87,'#638a9a',1.4)}
  // Far leg, slightly foreshortened.
  c.save();c.translate(-13,107);c.rotate(kick);c.translate(13,-107);
- fillPath(suit?'#102e40':'#bd8768',outline,.85,p=>{p.moveTo(-15,104);p.lineTo(-1,108);p.quadraticCurveTo(-4,130,-10,146);p.lineTo(-13,179);p.lineTo(-21,179);p.quadraticCurveTo(-22,157,-19,145);p.quadraticCurveTo(-21,128,-20,115);p.lineTo(-15,104)});
- fillPath(suit?'#24495c':'#d7a47f',outline,.8,p=>{p.moveTo(-21,176);p.lineTo(-13,176);p.lineTo(-14,183);p.quadraticCurveTo(-18,186,-26,186);p.quadraticCurveTo(-29,184,-25,181);p.lineTo(-21,176)});
+ fillPath(fullSuit?'#102e40':'#bd8768',limbOutline,.85,p=>{p.moveTo(-15,104);p.lineTo(-1,108);p.quadraticCurveTo(-4,130,-10,146);p.lineTo(-13,179);p.lineTo(-21,179);p.quadraticCurveTo(-22,157,-19,145);p.quadraticCurveTo(-21,128,-20,115);p.lineTo(-15,104)});shortyCuff(132,'#102e40');
+ fillPath(fullSuit?'#24495c':'#d7a47f',limbOutline,.8,p=>{p.moveTo(-21,176);p.lineTo(-13,176);p.lineTo(-14,183);p.quadraticCurveTo(-18,186,-26,186);p.quadraticCurveTo(-29,184,-25,181);p.lineTo(-21,176)});
  if(fins){fillPath('#183746','#102937',.8,p=>{p.moveTo(-22,179);p.lineTo(-13,179);p.quadraticCurveTo(-15,190,-23,196);p.lineTo(-38,192);p.quadraticCurveTo(-33,184,-22,179)});line(c,-23,183,-31,192,'#7494a0',1.2)}
  c.restore();
  // Near leg, in front, with an asymmetrical forward foot.
  c.save();c.translate(5,107);c.rotate(-kick);c.translate(-5,-107);
- fillPath(skinOrSuit,outline,.9,p=>{p.moveTo(-2,103);p.lineTo(16,105);p.quadraticCurveTo(20,122,15,139);p.quadraticCurveTo(12,155,10,180);p.lineTo(0,180);p.quadraticCurveTo(-2,158,1,144);p.quadraticCurveTo(-3,125,-6,114);p.lineTo(-2,103)});
- fillPath(suit?'#2a5369':skinLight,outline,.8,p=>{p.moveTo(0,178);p.lineTo(10,178);p.quadraticCurveTo(10,184,6,187);p.lineTo(-10,191);p.quadraticCurveTo(-15,188,-9,184);p.lineTo(0,178)});
- if(suit){line(c,8,119,5,172,seam,1);rr(c,3,143,10,5,2,'#24536a')}
+ fillPath(fullSuit?neop:skin,limbOutline,.9,p=>{p.moveTo(-2,103);p.lineTo(16,105);p.quadraticCurveTo(20,122,15,139);p.quadraticCurveTo(12,155,10,180);p.lineTo(0,180);p.quadraticCurveTo(-2,158,1,144);p.quadraticCurveTo(-3,125,-6,114);p.lineTo(-2,103)});shortyCuff(134,neop);
+ fillPath(fullSuit?'#2a5369':skinLight,limbOutline,.8,p=>{p.moveTo(0,178);p.lineTo(10,178);p.quadraticCurveTo(10,184,6,187);p.lineTo(-10,191);p.quadraticCurveTo(-15,188,-9,184);p.lineTo(0,178)});
+ if(fullSuit){line(c,8,119,5,172,seam,1);rr(c,3,143,10,5,2,'#24536a')}
  if(fins){fillPath('#1b3f53','#102937',.8,p=>{p.moveTo(0,180);p.lineTo(11,180);p.quadraticCurveTo(7,190,-1,202);p.lineTo(-21,199);p.quadraticCurveTo(-16,192,0,180)});line(c,0,185,-12,198,'#719396',1.2)}
  c.restore();
  // Neck and torso show front and near side; the center of the chest is offset to the left.
@@ -220,14 +246,14 @@ function drawHuman(c,scale,x,y,now=performance.now()){
  }
  if(ballast&&s.ballast>0){line(c,-20,101,15,104,'#272b38',5.5);const n=Math.min(5,Math.max(1,Math.ceil(s.ballast/3)));for(let i=0;i<n;i++){const bx=-2+(i-(n-1)/2)*6.5;rr(c,bx-3,99+(bx+10)*.06,5.5,8,1,'#a3a5a9','#555f66')}rr(c,-11,99,6,6,1,'#d4d8d8','#59646c')}
  // Near arm, descending diagonally forward instead of hiding the bottle and side pocket.
- fillPath(skinOrSuit,outline,.95,p=>{p.moveTo(15,42);p.quadraticCurveTo(23,43,22,52);p.quadraticCurveTo(17,66,8,78);p.lineTo(-6,101);p.lineTo(-13,98);p.lineTo(-1,72);p.lineTo(9,51);p.quadraticCurveTo(10,43,15,42)});
- if(suit)line(c,13,57,1,77,seam,1.1);
+ fillPath(fullSuit?neop:skin,limbOutline,.95,p=>{p.moveTo(15,42);p.quadraticCurveTo(23,43,22,52);p.quadraticCurveTo(17,66,8,78);p.lineTo(-6,101);p.lineTo(-13,98);p.lineTo(-1,72);p.lineTo(9,51);p.quadraticCurveTo(10,43,15,42)});shortyCuff(62,neop);
+ if(fullSuit)line(c,13,57,1,77,seam,1.1);
  fillPath(skinLight,skinShade,.7,p=>{p.moveTo(-13,97);p.lineTo(-6,100);p.lineTo(-9,108);p.quadraticCurveTo(-13,113,-17,109);p.quadraticCurveTo(-19,105,-15,101);p.lineTo(-13,97)});
  // Three-quarter head: the near cheek and ear are on the right, nose points left.
  ellipse(6,16,3.8,5.1,skin,skinShade);
  fillPath(skinLight,skinShade,.9,p=>{p.moveTo(-6,0);p.bezierCurveTo(5,-1,10,7,9,16);p.quadraticCurveTo(8,24,2,28);p.quadraticCurveTo(-6,32,-12,25);p.lineTo(-16,22);p.lineTo(-17,18);p.lineTo(-14,15);p.quadraticCurveTo(-16,10,-13,5);p.quadraticCurveTo(-10,1,-6,0)});
  fillPath('#49352b',null,0,p=>{p.moveTo(-14,12);p.bezierCurveTo(-18,1,-10,-2,-3,0);p.bezierCurveTo(6,-2,12,5,8,13);p.lineTo(5,16);p.quadraticCurveTo(4,6,-3,7);p.quadraticCurveTo(-10,11,-14,12)});
- if(suit){fillPath(neop,'#102f40',.8,p=>{p.moveTo(-14,13);p.bezierCurveTo(-18,3,-12,-2,-3,-1);p.bezierCurveTo(7,-3,13,4,11,15);p.quadraticCurveTo(12,24,5,30);p.lineTo(-1,30);p.quadraticCurveTo(7,21,5,13);p.quadraticCurveTo(3,5,-4,6);p.quadraticCurveTo(-11,7,-14,13)})}
+ if(fullSuit){fillPath(neop,'#102f40',.8,p=>{p.moveTo(-14,13);p.bezierCurveTo(-18,3,-12,-2,-3,-1);p.bezierCurveTo(7,-3,13,4,11,15);p.quadraticCurveTo(12,24,5,30);p.lineTo(-1,30);p.quadraticCurveTo(7,21,5,13);p.quadraticCurveTo(3,5,-4,6);p.quadraticCurveTo(-11,7,-14,13)})}
  if(access){
   line(c,-11,13,9,14,'#172d3a',3);fillPath('#102e42','#0a2638',.8,p=>{p.moveTo(-17,11);p.lineTo(-4,10);p.quadraticCurveTo(3,10,3,15);p.lineTo(2,19);p.lineTo(-5,20);p.lineTo(-9,17);p.lineTo(-14,19);p.lineTo(-17,16)});
   rr(c,-15,12,5,5,1.3,'#75c6df','#c0f1f8');rr(c,-7,12,8,6,1.5,'#82d2e8','#c0f1f8');line(c,-6,13,-2,13,'#ecfbfc',1);
