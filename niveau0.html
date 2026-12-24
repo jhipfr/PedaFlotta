@@ -17,7 +17,7 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 .add-btn{border:1px solid #b6d2de;border-radius:7px;background:#eef7fb;color:#126582;min-width:0;padding:7px 3px;font-size:12px;font-weight:720;line-height:1.12;min-height:32px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;touch-action:manipulation}
 .add-btn:hover:not(:disabled){background:#dceff6}.add-btn.added{background:#edf1f3;border-color:#dbe5e9;color:#748690;opacity:.62;cursor:default}
 .add-btn.lift{grid-column:span 2;background:#e6f4ee;color:#176c55;border-color:#adcfbf}.add-btn.lift[aria-pressed="true"]{background:#16775f;color:white;border-color:#16775f}
-.add-btn .short{display:none}.settings-head{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 8px;min-height:35px}.environment-controls,.selected-controls{display:flex;align-items:center;gap:5px;min-width:0}.selected-controls strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.setting-chip{border-radius:7px;background:#f4f8fa;color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:700;padding:5px 7px;white-space:nowrap}.setting-chip span{font-weight:600;color:#527287}.setting-chip.active{background:#e5f4fa;border-color:#4fabc9;color:#0c5d78}.selected-controls .prev{padding:4px 7px;font-size:12px}.selected-controls [hidden]{display:none}
+.add-btn.locked{background:#edf1f3;border-style:dashed;color:#71838d;opacity:.5}.add-btn .short{display:none}.settings-head{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 8px;min-height:35px}.environment-controls,.selected-controls{display:flex;align-items:center;gap:5px;min-width:0}.selected-controls strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.setting-chip{border-radius:7px;background:#f4f8fa;color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:700;padding:5px 7px;white-space:nowrap}.setting-chip span{font-weight:600;color:#527287}.setting-chip.active{background:#e5f4fa;border-color:#4fabc9;color:#0c5d78}.selected-controls .prev{padding:4px 7px;font-size:12px}.selected-controls [hidden]{display:none}
 .panel{height:auto;min-height:72px;padding:6px 12px;gap:4px;justify-content:center}.panel[hidden],#panels[hidden]{display:none}.panel-note{display:block}.water-options.suit-options{gap:5px}.suit-options .water-option{flex-direction:column;gap:2px;white-space:nowrap;padding:5px 3px}.suit-options .water-option span{font-size:11px;color:#527287}.suit-options .water-option input{display:inline-block}
 #weightHits{position:absolute;inset:0;pointer-events:none}.weight-hit{position:absolute;pointer-events:auto;background:transparent;border:0;border-radius:4px;padding:0;cursor:pointer;touch-action:manipulation}.weight-hit[hidden]{display:none}.weight-hit:hover,.weight-hit:focus-visible{outline:2px solid #116584;outline-offset:0}
 @media(min-width:1050px){.equipment-bank{grid-template-columns:repeat(7,minmax(0,1fr))}.add-btn.lift{grid-column:span 1}}
@@ -51,10 +51,10 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 <div class="dock"><section class="dock-inner" aria-label="Réglages">
 <div class="settings-head"><div class="environment-controls"><button type="button" class="setting-chip" id="tab-water" aria-pressed="false">Milieu <span id="v-water">Eau douce</span></button></div><div class="selected-controls"><strong id="selectedName"></strong><button class="prev" id="removeSelected" type="button" hidden>Retirer</button><button class="prev" id="closeSettings" type="button" hidden aria-label="Fermer le réglage">×</button></div></div><div id="panels" hidden></div></section></div>
 <dialog id="help"><button class="close" id="closeHelp">Fermer</button><h2>Mode d’emploi</h2>
-<p><strong>1. Équiper le plongeur.</strong> Touchez un équipement au-dessus de la balance pour le déposer sur un plateau. Touchez sa case sur la balance pour modifier son réglage ou le retirer.</p>
+<p><strong>1. Équiper le plongeur.</strong> Touchez un équipement au-dessus de la balance pour le déposer sur un plateau. Touchez sa case sur la balance pour modifier son réglage ou le retirer. Le gilet débloque le bloc avec son détendeur, puis le bloc débloque l’air. Retirer le gilet retire aussi le bloc et l’air ; retirer le bloc retire l’air.</p>
 <p><strong>2. Lire la balance.</strong> À gauche, ce qui fait flotter ; à droite, ce qui fait couler. La valeur principale est la contribution en kg équivalents. Les totaux et l’aiguille indiquent le déséquilibre.</p>
-<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur réelle / volume en surface.</li><li>Gilet : volume à la profondeur réelle / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air équivalent à 1 bar / capacité maximale à 200 bar exprimée à 1 bar, indépendamment de la profondeur. La case du bloc vide indique sa capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
-<p><strong>3. Poumons.</strong> Touchez le graphique pour démarrer ou bloquer la respiration. Avec la molette ou un glissement vertical, choisissez le niveau bas, normal ou haut. Vers le haut : davantage d’air ; vers le bas : moins d’air.</p>
+<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur réelle / volume en surface.</li><li>Gilet : volume à la profondeur réelle / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air équivalent à 1 bar / capacité maximale à 200 bar exprimée à 1 bar, indépendamment de la profondeur. La case du bloc avec détendeur indique la capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
+<p><strong>3. Poumons.</strong> Touchez le graphique pour démarrer ou bloquer la respiration. Avec la molette ou un glissement vertical, choisissez le niveau bas, normal ou haut. Vers le haut : davantage d’air ; vers le bas : moins d’air. Sous l’eau, les bulles illustrent l’expiration lorsque le bloc ou les accessoires sont présents ; elles ne modifient pas la réserve d’air.</p>
 <p><strong>4. Profondeur et milieu.</strong> Choisissez la profondeur maximale (10, 20, 30 ou 40 m) en haut de la zone plongeur. Ce réglage est une limite, pas une consigne de déplacement. Le plongeur descend ou remonte selon son bilan de flottabilité et son inertie ; l’échelle graduée accompagne son mouvement. Le gilet et la combinaison se compriment en fonction de sa profondeur réelle. Le bandeau inférieur permet de choisir le type d’eau. Pour choisir une limite moins profonde que la position actuelle, faites d’abord remonter le plongeur.</p>
 <p><strong>5. Sustentation.</strong> Touchez « Sustentation » pour activer le palmage, puis de nouveau pour le désactiver. Observez la remontée ou la descente progressive selon le bilan.</p>
 <p><a href="niveau0-modele.md" target="_blank" rel="noopener">Hypothèses du modèle (Markdown)</a></p></dialog>
@@ -65,27 +65,29 @@ const components=[
  {key:'body',name:'Corps',short:'Corps',tiny:'Corps'},
  {key:'lung',name:'Poumons',short:'Poumons',tiny:'Poumons'},
  {key:'suit',name:'Combinaison',short:'Combinaison',tiny:'Combi.',label:'Combinaison',unit:'L',note:''},
- {key:'tank',name:'Bouteille vide',short:'Bloc vide',tiny:'Bloc',min:-1,max:4,step:.1,label:'Poids apparent du bloc vide',unit:'kg',minLabel:'Bloc aluminium (−1 kg)',maxLabel:'Bloc acier (+4 kg)',note:'Sans la masse de l’air comprimé.'},
- {key:'gas',name:'Air bouteille',short:'Air bouteille',tiny:'Air bloc',min:50,max:200,step:1,label:'Pression de la bouteille de 15 L',unit:'bar',digits:0,note:''},
- {key:'accessories',name:'Accessoires',short:'Accessoires',tiny:'Access.',min:1,max:2,step:.1,label:'Poids apparent des accessoires',unit:'kg éq.',note:''},
- {key:'ballast',name:'Lest',short:'Lest',tiny:'Lest',min:0,max:15,step:.5,label:'Lest (équivalent apparent)',unit:'kg',note:''},
  {key:'bcd',name:'Gilet',short:'Gilet',tiny:'Gilet',min:0,max:20,step:.1,label:'Volume d’air du gilet à cette profondeur',unit:'L',note:'Se comprime à la descente, se dilate à la remontée.'},
+ {key:'tank',name:'Bloc + détendeur',short:'Bloc + dét.',tiny:'Bloc',min:0,max:5,step:.1,label:'Poids apparent bloc + détendeur',unit:'kg',minLabel:'Bloc aluminium (0 kg)',maxLabel:'Bloc acier (+5 kg)',note:'Le poids apparent du bloc vide comprend 1 kg de détendeur ; sans l’air comprimé.'},
+ {key:'gas',name:'Air bouteille',short:'Air bouteille',tiny:'Air bloc',min:50,max:200,step:1,label:'Pression de la bouteille de 15 L',unit:'bar',digits:0,note:''},
+ {key:'accessories',name:'Accessoires',short:'Accessoires',tiny:'Access.'},
+ {key:'ballast',name:'Lest',short:'Lest',tiny:'Lest',min:0,max:15,step:.5,label:'Lest (équivalent apparent)',unit:'kg',note:''},
  {key:'lift',name:'Sustentation',short:'Sustentation',tiny:'Sustent.'}
 ];
 const TANK_INTERNAL_L=15,TANK_EXTERNAL_L=17,AIR_DENSITY_KG_L=0.0012,BREATH_AMPLITUDE=0.5,BREATH_PERIOD_MS=6000,BODY_VOLUME_L=72,BODY_APPARENT_WEIGHT_KG=2;
 const BREATH_MODES=[{center:1.5,label:'Respiration basse'},{center:3,label:'Respiration normale'},{center:4.5,label:'Respiration haute'}];
 const SUIT_OPTIONS=[{label:'Shorty',litres:1},{label:'3 mm',litres:3},{label:'5 mm',litres:6},{label:'7 mm',litres:9}];
-const BASE_COUNT=2, LIFT_KG=3, DIVER_MASS_KG=75, G=9.81, BODY_HEIGHT_M=1.8;
+const BASE_COUNT=2, ACCESSORIES_KG=1, LIFT_KG=3, DIVER_MASS_KG=75, G=9.81, BODY_HEIGHT_M=1.8;
 const WATER_OPTIONS=[{id:'fresh',rho:1,label:'Eau douce'},{id:'sea',rho:1.025,label:'Eau de mer'},{id:'red',rho:1.04,label:'Mer Rouge'}];
-const initial=()=>({active:new Set(['body','lung']),selected:null,depth:0,maxDepth:30,rho:1,lung:3,suit:6,tank:3,gas:200,accessories:1.5,ballast:4,bcdQuantity:0,breathing:false,breathCenter:3,breathPhase:0});let s=initial();
+const initial=()=>({active:new Set(['body','lung']),selected:null,depth:0,maxDepth:30,rho:1,lung:3,suit:6,tank:4,gas:200,ballast:4,bcdQuantity:0,breathing:false,breathCenter:3,breathPhase:0});let s=initial();
 const has=k=>s.active.has(k);const equipment=components.slice(BASE_COUNT).filter(c=>c.key!=='lift');const adjustable=components.slice(BASE_COUNT);
+const prerequisite={tank:'bcd',gas:'tank'};
+const canAdd=key=>!prerequisite[key]||has(prerequisite[key]);
 const gasVolume=(bar=s.gas)=>TANK_INTERNAL_L*bar;
 const gasMass=(bar=s.gas)=>gasVolume(bar)*AIR_DENSITY_KG_L;
 function pressure(depth=s.depth){return 1+depth/10}function compression(depth=s.depth){return 1/3+2/(3*pressure(depth))}function bcdVolume(){return clamp(s.bcdQuantity/pressure(),0,20)}
 // The depth limit does not move the diver or change pressure by itself.
 function setMaxDepth(d){if([10,20,30,40].includes(d)&&d>=s.depth)s.maxDepth=d;update()}
 function syncDepth(){s.depth=Math.max(0,diverPos);s.bcdQuantity=Math.min(s.bcdQuantity,20*pressure())}
-function contribution(k){switch(k){case 'body':return -BODY_APPARENT_WEIGHT_KG+(s.rho-1)*BODY_VOLUME_L;case 'lung':return s.lung*s.rho;case 'suit':return s.suit*compression()*s.rho;case 'tank':return -s.tank+(s.rho-1)*TANK_EXTERNAL_L;case 'gas':return -gasMass();case 'accessories':return -s.accessories;case 'ballast':return -s.ballast;case 'bcd':return bcdVolume()*s.rho;case 'lift':return LIFT_KG;default:return 0}}
+function contribution(k){switch(k){case 'body':return -BODY_APPARENT_WEIGHT_KG+(s.rho-1)*BODY_VOLUME_L;case 'lung':return s.lung*s.rho;case 'suit':return s.suit*compression()*s.rho;case 'tank':return -s.tank+(s.rho-1)*TANK_EXTERNAL_L;case 'gas':return -gasMass();case 'accessories':return -ACCESSORIES_KG;case 'ballast':return -s.ballast;case 'bcd':return bcdVolume()*s.rho;case 'lift':return LIFT_KG;default:return 0}}
 function detailVolumes(key){
  const pair=(a,b,n=1)=>fr(a,n)+'/'+fr(b,n)+' L';
  switch(key){
@@ -103,12 +105,14 @@ function volumeBands(){const suit=has('suit')?s.suit*compression():0,tank=has('t
  return [{end:30,v:3},{end:39,v:1},{end:102,v:35+s.lung+tank+gilet+suit*.6},{end:122,v:10+suit*.1},{end:190,v:23+suit*.3}]}
 function volumeAtHeight(height){const bands=volumeBands();let start=0,emerge=0;for(const b of bands){emerge+=b.v*clamp((height-start)/(b.end-start),0,1);start=b.end}const total=bands.reduce((a,b)=>a+b.v,0);return {total,emerge,immersed:100*(1-emerge/total)}}
 function immersion(diff){const bands=volumeBands(),total=bands.reduce((a,b)=>a+b.v,0);let emerge=clamp(diff/s.rho,0,total),remaining=emerge,start=0,height=0;for(const b of bands){if(remaining<=b.v){height=start+(b.end-start)*remaining/b.v;break}remaining-=b.v;start=b.end;height=b.end}return {height,total,emerge,immersed:100*(1-emerge/total)}}
-function bankButton(c){const label=c.key==='tank'?'Bloc vide':c.key==='gas'?'Air bloc':c.name,short=c.key==='gas'?'Air':c.tiny;return '<button type="button" class="add-btn'+(c.key==='lift'?' lift':'')+'" id="add-'+c.key+'" aria-label="'+label+'" aria-pressed="false"><span class="long">'+label+'</span><span class="short">'+(c.key==='lift'?'Sustentation':short)+'</span></button>'}
+function bankButton(c){const label=c.key==='tank'?'Bloc + dét.':c.key==='gas'?'Air bloc':c.name,short=c.key==='gas'?'Air':c.tiny;return '<button type="button" class="add-btn'+(c.key==='lift'?' lift':'')+'" id="add-'+c.key+'" aria-label="'+label+'" aria-pressed="false"><span class="long">'+label+'</span><span class="short">'+(c.key==='lift'?'Sustentation':short)+'</span></button>'}
 function sliderPanel(c){return `<div class="panel" id="panel-${c.key}" hidden><div class="readout"><label for="s-${c.key}">${c.label}</label><output id="o-${c.key}" for="s-${c.key}"></output></div><input id="s-${c.key}" class="slider" type="range" min="${c.min}" max="${c.max}" step="${c.step}"><div class="tracklabels"><span>${c.minLabel||String(c.min).replace('-', '−')+' '+c.unit}</span><span>${c.maxLabel||c.max+' '+c.unit}</span></div>${c.key==='bcd'?'<div class="control-row"><button id="bcdPurge">− Purger 1 L</button><button id="bcdFill" class="primary">+ Gonfler 1 L</button></div>':''}<p class="panel-note" id="note-${c.key}">${c.note||''}</p></div>`}
 function buildControls(){
  $('equipmentBank').innerHTML=adjustable.map(bankButton).join('');
  $('weightHits').innerHTML=adjustable.map(c=>'<button type="button" class="weight-hit" id="hit-'+c.key+'" hidden aria-label="Régler '+c.name+'"></button>').join('');
- $('panels').innerHTML=equipment.filter(c=>c.key!=='suit').map(sliderPanel).join('')+
+ $('panels').innerHTML=equipment.filter(c=>c.key!=='suit'&&c.key!=='accessories').map(sliderPanel).join('')+
+ '<div class="panel" id="panel-accessories" hidden><div class="readout"><label>Lampe et couteau</label><output>1,0 kg</output></div><p class="panel-note">Poids apparent des accessoires, hors détendeur.</p></div>'+
+
  '<div class="panel" id="panel-suit" hidden><div class="readout"><label>Combinaison</label><output id="o-suit"></output></div><div class="water-options suit-options" role="radiogroup" aria-label="Épaisseur de la combinaison">'+SUIT_OPTIONS.map((o,i)=>'<label class="water-option"><input type="radio" name="suit" id="suit-'+i+'" value="'+o.litres+'"><strong>'+o.label+'</strong><span>+'+o.litres+' L</span></label>').join('')+'</div><p class="panel-note" id="note-suit"></p></div>'+
  '<div class="panel" id="panel-lift" hidden><div class="readout"><label>Palmage · sustentation</label><output>+3,0 kg</output></div><p class="panel-note">Poussée verticale équivalente exercée par les palmes.</p></div>'+
 ` <div class="panel" id="panel-water" hidden><div class="water-options" role="radiogroup" aria-label="Milieu"><label class="water-option"><input type="radio" name="water" id="water-fresh" value="1"><span>Eau douce</span></label><label class="water-option"><input type="radio" name="water" id="water-sea" value="1.025"><span>Eau de mer</span></label><label class="water-option"><input type="radio" name="water" id="water-red" value="1.04"><span>Mer Rouge</span></label></div><p class="panel-note" id="rho">Masse volumique : 1,000 kg/L</p></div>`;
@@ -117,9 +121,9 @@ function buildControls(){
  $('maxDepth').onchange=e=>setMaxDepth(Number(e.target.value));$('tab-water').onclick=()=>select('water');$('removeSelected').onclick=()=>removeEquipment(s.selected);$('closeSettings').onclick=()=>select(null);
  $('bcdFill').onclick=()=>{s.bcdQuantity=clamp(bcdVolume()+1,0,20)*pressure();update()};$('bcdPurge').onclick=()=>{s.bcdQuantity=clamp(bcdVolume()-1,0,20)*pressure();update()};for(const w of WATER_OPTIONS){$('water-'+w.id).onchange=e=>{if(e.target.checked){s.rho=w.rho;update()}}}bindBreathingControls();
 }
-function select(key){s.selected=key;update()}
-function addEquipment(key){if(key==='lift'&&has(key)){removeEquipment(key);return}if(!has(key)){s.active.add(key);dropTimes.set(key,performance.now())}select(key)}
-function removeEquipment(key){if(!adjustable.some(c=>c.key===key)||!has(key))return;s.active.delete(key);dropTimes.delete(key);if(s.selected===key)s.selected=null;update()}
+function select(key){if(adjustable.some(c=>c.key===key)&&!has(key))return;s.selected=key;update()}
+function addEquipment(key){if(!adjustable.some(c=>c.key===key)||!canAdd(key))return;if(key==='lift'&&has(key)){removeEquipment(key);return}if(!has(key)){s.active.add(key);dropTimes.set(key,performance.now())}select(key)}
+function removeEquipment(key){if(!adjustable.some(c=>c.key===key)||!has(key))return;const remove=key==='bcd'?['bcd','tank','gas']:key==='tank'?['tank','gas']:[key];for(const k of remove){s.active.delete(k);dropTimes.delete(k)}if(remove.includes(s.selected))s.selected=null;update()}
 function currentBreathMode(){return BREATH_MODES.find(m=>m.center===s.breathCenter)||BREATH_MODES[1]}
 function breathPhaseAt(now){return s.breathing?((now-breathStart)%BREATH_PERIOD_MS+BREATH_PERIOD_MS)%BREATH_PERIOD_MS:s.breathPhase}
 function syncBreathing(now){if(s.breathing)s.lung=breathingVolume(s.breathCenter,breathPhaseAt(now))}
@@ -156,7 +160,7 @@ function update(announce=true){const t=totals(),diff=t.up-t.down,im=immersion(di
  $('upTotal').innerHTML=fr(t.up,1)+' <span>kg éq.</span>';$('downTotal').innerHTML=fr(t.down,1)+' <span>kg éq.</span>';$('status').dataset.type=type;$('net').dataset.type=type;$('statusIcon').textContent=type==='neutral'?'=':type==='up'?'↑':'↓';$('statusTitle').textContent=type==='neutral'?'Équilibre':type==='up'?'Flottabilité positive':'Flottabilité négative';$('statusText').textContent=type==='neutral'?'Les contributions se compensent.':type==='up'?'Tendance à remonter.':'Tendance à descendre.';$('net').textContent=signed(diff)+' kg';$('diverSummary').dataset.type=type;
  $('maxDepth').value=String(s.maxDepth);for(const option of $('maxDepth').options)option.disabled=Number(option.value)<s.depth;
  const graphButton=$('breathGraphButton'),mode=currentBreathMode();const graphLabel=mode.label+' — '+(s.breathing?'en cours. Appuyer pour bloquer':'bloquée. Appuyer pour respirer')+'. Molette ou glissement vertical : changer le niveau.';if(graphButton.getAttribute('aria-label')!==graphLabel){graphButton.setAttribute('aria-label',graphLabel);graphButton.setAttribute('aria-pressed',String(s.breathing));graphButton.title=graphLabel}const medium=WATER_OPTIONS.find(w=>w.rho===s.rho)||WATER_OPTIONS[0];for(const w of WATER_OPTIONS)$('water-'+w.id).checked=w.rho===s.rho;$('rho').textContent='Masse volumique : '+fr(s.rho,3)+' kg/L';$('v-water').textContent=medium.label;
- for(const c of adjustable){const active=has(c.key),button=$('add-'+c.key),hit=$('hit-'+c.key);button.disabled=active&&c.key!=='lift';button.classList.toggle('added',active&&c.key!=='lift');button.setAttribute('aria-pressed',String(active));hit.hidden=!active;hit.setAttribute('aria-pressed',String(s.selected===c.key));const detail=detailVolumes(c.key);hit.title='Régler '+c.name+(detail?' · '+detail.label+' : '+detail.text:'');$('panel-'+c.key).hidden=s.selected!==c.key;const e=$('s-'+c.key);if(e){const value=c.key==='bcd'?bcdVolume():s[c.key];e.value=value;$('o-'+c.key).textContent=fr(value,c.digits??1)+' '+c.unit}}
+ for(const c of adjustable){const active=has(c.key),button=$('add-'+c.key),hit=$('hit-'+c.key);const locked=!canAdd(c.key);button.disabled=locked||(active&&c.key!=='lift');button.classList.toggle('added',active&&c.key!=='lift');button.classList.toggle('locked',locked);button.title=locked?(c.key==='tank'?'Ajouter d’abord le gilet.':'Ajouter d’abord le bloc.'):(active&&c.key!=='lift'?'Déjà sur la balance : toucher sa case pour le régler.':c.name);button.setAttribute('aria-pressed',String(active));hit.hidden=!active;hit.setAttribute('aria-pressed',String(s.selected===c.key));const detail=detailVolumes(c.key);hit.title='Régler '+c.name+(detail?' · '+detail.label+' : '+detail.text:'');$('panel-'+c.key).hidden=s.selected!==c.key;const e=$('s-'+c.key);if(e){const value=c.key==='bcd'?bcdVolume():s[c.key];e.value=value;$('o-'+c.key).textContent=fr(value,c.digits??1)+' '+c.unit}}
  for(let i=0;i<SUIT_OPTIONS.length;i++)$('suit-'+i).checked=s.suit===SUIT_OPTIONS[i].litres;$('o-suit').textContent=fr(s.suit,0)+' L en surface';
  $('panels').hidden=s.selected===null;for(const k of ['water']){$('tab-'+k).classList.toggle('active',s.selected===k);$('tab-'+k).setAttribute('aria-pressed',String(s.selected===k));$('panel-'+k).hidden=s.selected!==k}
  const selected=adjustable.find(c=>c.key===s.selected);$('selectedName').textContent=selected?selected.name:'';$('removeSelected').hidden=!selected;$('closeSettings').hidden=s.selected===null;
@@ -164,6 +168,7 @@ function update(announce=true){const t=totals(),diff=t.up-t.down,im=immersion(di
  if(announce)$('balanceAccessible').textContent=$('statusTitle').textContent+' : '+signed(diff)+' kg équivalents, volume immergé à l’équilibre '+fr(im.immersed,1)+' %. ';canvasState=t;targetTilt=type==='neutral'?0:clamp(diff/8,-1,1)*.20;lastModelDepth=s.depth;
 }
 const canvas=$('balance'),ctx=canvas.getContext('2d'),waterCanvas=$('diver'),dctx=waterCanvas.getContext('2d');let canvasState={entries:[],up:0,down:0},targetTilt=.025,tilt=.025,cssW=0,cssH=0,dw=0,dh=0,diverPos=null,diverVelocity=0,breathStart=0,lastPaint=0,lastFrame=null,lastModelDepth=0;const dropTimes=new Map();const LUNG_HISTORY_MS=16000;let lungHistory=[],lastHistorySample=-Infinity;
+const bubbles=[];let bubbleCredit=0;
 function resetLungHistory(now=performance.now()){lungHistory=[{t:now-LUNG_HISTORY_MS,v:s.lung},{t:now,v:s.lung}];lastHistorySample=now}
 function sampleLung(now){if(now-lastHistorySample<80)return;lastHistorySample=now;lungHistory.push({t:now,v:s.lung});while(lungHistory.length>2&&lungHistory[1].t<now-LUNG_HISTORY_MS)lungHistory.shift()}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -240,6 +245,8 @@ function drawHuman(c,scale,x,y,now=performance.now()){
  fillPath(fullSuit?neop:skin,limbOutline,.9,p=>{p.moveTo(-2,103);p.lineTo(16,105);p.quadraticCurveTo(20,122,15,139);p.quadraticCurveTo(12,155,10,180);p.lineTo(0,180);p.quadraticCurveTo(-2,158,1,144);p.quadraticCurveTo(-3,125,-6,114);p.lineTo(-2,103)});shortyCuff(134,neop);
  fillPath(fullSuit?'#2a5369':skinLight,limbOutline,.8,p=>{p.moveTo(0,178);p.lineTo(10,178);p.quadraticCurveTo(10,184,6,187);p.lineTo(-10,191);p.quadraticCurveTo(-15,188,-9,184);p.lineTo(0,178)});
  if(fullSuit){line(c,8,119,5,172,seam,1);rr(c,3,143,10,5,2,'#24536a')}
+ // Knife in its sheath, secured to the outside of the near calf.
+ if(access){rr(c,-1,148,15,3,1.3,'#334450');rr(c,-1,166,14,3,1.3,'#334450');rr(c,8,143,6,28,2.4,'#162b37','#0f2029');rr(c,8,139,6,9,1.7,'#829aa6','#243d4a');line(c,9,154,9,168,'#58717c',.9)}
  if(fins){fillPath('#1b3f53','#102937',.8,p=>{p.moveTo(0,180);p.lineTo(11,180);p.quadraticCurveTo(7,190,-1,202);p.lineTo(-21,199);p.quadraticCurveTo(-16,192,0,180)});line(c,0,185,-12,198,'#719396',1.2)}
  c.restore();
  // Neck and torso show front and near side; the center of the chest is offset to the left.
@@ -261,17 +268,27 @@ function drawHuman(c,scale,x,y,now=performance.now()){
  // Near arm, descending diagonally forward instead of hiding the bottle and side pocket.
  fillPath(fullSuit?neop:skin,limbOutline,.95,p=>{p.moveTo(15,42);p.quadraticCurveTo(23,43,22,52);p.quadraticCurveTo(17,66,8,78);p.lineTo(-6,101);p.lineTo(-13,98);p.lineTo(-1,72);p.lineTo(9,51);p.quadraticCurveTo(10,43,15,42)});shortyCuff(62,neop);
  if(fullSuit)line(c,13,57,1,77,seam,1.1);
+ // Handheld dive light, partially covered by the fingers.
+ if(access){c.save();c.translate(-17,106);c.rotate(-.63);rr(c,-13,-4,23,8,3,'#344e5b','#102b3b');rr(c,-17,-5,9,10,2.5,'#566e79','#16323e');rr(c,-18,-3.3,2.5,6.6,1,'#e6d995');for(let i=0;i<3;i++)line(c,-2+i*3,-3,-2+i*3,3,'#152c36',.8);c.restore()}
  fillPath(skinLight,skinShade,.7,p=>{p.moveTo(-13,97);p.lineTo(-6,100);p.lineTo(-9,108);p.quadraticCurveTo(-13,113,-17,109);p.quadraticCurveTo(-19,105,-15,101);p.lineTo(-13,97)});
  // Three-quarter head: the near cheek and ear are on the right, nose points left.
  ellipse(6,16,3.8,5.1,skin,skinShade);
  fillPath(skinLight,skinShade,.9,p=>{p.moveTo(-6,0);p.bezierCurveTo(5,-1,10,7,9,16);p.quadraticCurveTo(8,24,2,28);p.quadraticCurveTo(-6,32,-12,25);p.lineTo(-16,22);p.lineTo(-17,18);p.lineTo(-14,15);p.quadraticCurveTo(-16,10,-13,5);p.quadraticCurveTo(-10,1,-6,0)});
  fillPath('#49352b',null,0,p=>{p.moveTo(-14,12);p.bezierCurveTo(-18,1,-10,-2,-3,0);p.bezierCurveTo(6,-2,12,5,8,13);p.lineTo(5,16);p.quadraticCurveTo(4,6,-3,7);p.quadraticCurveTo(-10,11,-14,12)});
  if(fullSuit){fillPath(neop,'#102f40',.8,p=>{p.moveTo(-14,13);p.bezierCurveTo(-18,3,-12,-2,-3,-1);p.bezierCurveTo(7,-3,13,4,11,15);p.quadraticCurveTo(12,24,5,30);p.lineTo(-1,30);p.quadraticCurveTo(7,21,5,13);p.quadraticCurveTo(3,5,-4,6);p.quadraticCurveTo(-11,7,-14,13)})}
- if(access){
-  line(c,-11,13,9,14,'#172d3a',3);fillPath('#102e42','#0a2638',.8,p=>{p.moveTo(-17,11);p.lineTo(-4,10);p.quadraticCurveTo(3,10,3,15);p.lineTo(2,19);p.lineTo(-5,20);p.lineTo(-9,17);p.lineTo(-14,19);p.lineTo(-17,16)});
-  rr(c,-15,12,5,5,1.3,'#75c6df','#c0f1f8');rr(c,-7,12,8,6,1.5,'#82d2e8','#c0f1f8');line(c,-6,13,-2,13,'#ecfbfc',1);
-  if(tank){c.beginPath();c.moveTo(36,33);c.bezierCurveTo(53,15,23,17,-8,24);c.strokeStyle='#182a36';c.lineWidth=3.1;c.stroke();rr(c,-16,21,11,7,3,'#293a42','#0d2634');circle(c,-11,24.5,2.4,'#91a7ad')}
- }else{ellipse(-12,14,1.1,1.4,'#39444b');ellipse(-5,14,1.35,1.4,'#39444b');line(c,-12,23,-7,24,'#a87056',.85);line(c,-12,17,-14,20,'#b98568',.8)}
+ // The mask is part of the baseline figure; switch snorkel for regulator with the cylinder.
+ line(c,-11,13,9,14,'#172d3a',3);fillPath('#102e42','#0a2638',.8,p=>{p.moveTo(-17,11);p.lineTo(-4,10);p.quadraticCurveTo(3,10,3,15);p.lineTo(2,19);p.lineTo(-5,20);p.lineTo(-9,17);p.lineTo(-14,19);p.lineTo(-17,16)});
+ rr(c,-15,12,5,5,1.3,'#75c6df','#c0f1f8');rr(c,-7,12,8,6,1.5,'#82d2e8','#c0f1f8');line(c,-6,13,-2,13,'#ecfbfc',1);
+ if(tank){
+  // First stage and hose run from the cylinder valve to the second stage.
+  c.beginPath();c.moveTo(36,33);c.bezierCurveTo(53,15,23,17,-8,24);c.strokeStyle='#182a36';c.lineWidth=3.1;c.lineCap='round';c.stroke();
+  rr(c,-17,21,12,7,3,'#293a42','#0d2634');circle(c,-12,24.5,2.4,'#91a7ad');
+ }else{
+  // Snorkel along the near temple, with a bright tip clearly above the head.
+  c.beginPath();c.moveTo(-10,24);c.bezierCurveTo(7,29,15,22,15,10);c.lineTo(15,-13);c.quadraticCurveTo(15,-17,11,-17);c.strokeStyle='#17394b';c.lineWidth=4.2;c.lineCap='round';c.stroke();
+  c.beginPath();c.moveTo(15,-10);c.lineTo(15,-13);c.quadraticCurveTo(15,-17,11,-17);c.strokeStyle='#f28a48';c.lineWidth=4.2;c.stroke();
+  rr(c,-15,21,9,6,2.5,'#263b44','#132934');line(c,8,10,15,10,'#283f4c',2.4);
+ }
  c.restore();
 }
 
@@ -312,8 +329,42 @@ function diverGeometry(w=dw,h=dh){
  const sceneTop=Math.min(h*.46,Math.max(baseGraph,h-3*maxPxPerM)),sceneH=Math.max(1,h-sceneTop);
  const pxPerM=Math.min(sceneH/3,maxPxPerM),scale=pxPerM*BODY_HEIGHT_M/190,span=sceneH/pxPerM;
  const fins=has('lift')||equipment.some(e=>has(e.key)),visualHeight=(fins?210:191)*BODY_HEIGHT_M/190;
- const head=diverPos??0,viewTop=clamp(-.55,head+visualHeight+.17-span,head-.12);
+ const head=diverPos??0,viewTop=clamp(-.55,head+visualHeight+.17-span,head-(has('tank')?.12:.23));
  return {rulerW,plotW,sceneTop,pxPerM,scale,span,viewTop,cx:plotW/2-(has('tank')?4*scale:0)};
+}
+// Bubbles are visual particles in world coordinates, so a moving camera cannot carry them downward.
+function bubbleOrigin(){
+ if(diverPos===null||(!has('tank')&&!has('accessories')))return null;
+ const tank=has('tank'),unit=BODY_HEIGHT_M/190,depth=diverPos+(tank?24:-17)*unit;
+ return depth>.01?{x:(tank?-17:11)*unit,depth}:null;
+}
+function advanceBubbles(dt,now){
+ const step=Math.min(Math.max(0,dt),.10);
+ for(let i=bubbles.length-1;i>=0;i--){
+  const b=bubbles[i];b.depth-=b.speed*step;b.age+=step;b.x+=b.drift*step;
+  if(b.depth<=0)bubbles.splice(i,1);
+ }
+ const origin=bubbleOrigin(),exhale=s.breathing?Math.max(0,-Math.cos(breathPhaseAt(now)*2*Math.PI/BREATH_PERIOD_MS)):0;
+ if(!origin||exhale<=1e-6){bubbleCredit=0;return}
+ bubbleCredit+=22*exhale*step;
+ while(bubbleCredit>=1){bubbleCredit--;
+  if(bubbles.length>=650)bubbles.shift();
+  bubbles.push({x:origin.x+(Math.random()-.5)*.045,depth:origin.depth,startDepth:origin.depth,age:0,radius:.013+Math.random()*.018,speed:.42+Math.random()*.26,drift:(Math.random()-.5)*.035,phase:Math.random()*2*Math.PI});
+ }
+}
+function drawBubbles(c,geo,waterTop,h){
+ if(!bubbles.length||waterTop>=h)return;
+ const {cx,pxPerM,plotW,sceneTop,viewTop}=geo;
+ c.save();c.beginPath();c.rect(0,waterTop,plotW,h-waterTop);c.clip();
+ for(const b of bubbles){
+  const y=sceneTop+(b.depth-viewTop)*pxPerM;
+  if(y<waterTop-8||y>h+8)continue;
+  const x=cx+(b.x+(reduceMotion?0:.025*Math.sin(b.age*5+b.phase)))*pxPerM;
+  const radius=Math.max(1.05,b.radius*pxPerM*Math.cbrt((1+b.startDepth/10)/(1+b.depth/10)));
+  c.beginPath();c.ellipse(x,y,radius*.92,radius,0,0,Math.PI*2);c.fillStyle='rgba(202,239,249,.24)';c.fill();c.strokeStyle='rgba(241,252,255,.86)';c.lineWidth=Math.max(.65,radius*.19);c.stroke();
+  if(radius>1.8){c.beginPath();c.arc(x-radius*.28,y-radius*.36,Math.max(.5,radius*.17),0,Math.PI*2);c.fillStyle='rgba(255,255,255,.86)';c.fill()}
+ }
+ c.restore();
 }
 function drawDiver(now=performance.now()){
  if(!dw||!dh)return;if(diverPos===null)advanceDiver(0);
@@ -341,7 +392,7 @@ function drawDiver(now=performance.now()){
   const yy=y(s.maxDepth);c.save();c.setLineDash([5,4]);line(c,0,yy,plotW,yy,'#f3ce78',1.4);c.restore();
  }
  drawHuman(c,scale,cx,diverY,now);
- if(waterTop<h){c.fillStyle='rgba(12,112,168,.14)';c.fillRect(0,waterTop,plotW,h-waterTop)}
+ if(waterTop<h){c.fillStyle='rgba(12,112,168,.14)';c.fillRect(0,waterTop,plotW,h-waterTop);drawBubbles(c,geo,waterTop,h)}
  if(surface>=sceneTop&&surface<=h){line(c,0,surface,plotW,surface,'#f2fcff',2);line(c,0,surface+2,plotW,surface+2,'#207fa4',1.1);text(c,'Surface',5,Math.max(sceneTop+7,surface-8),`600 ${w<160?9:11}px system-ui`,'#28617b','left')}
  // Right-hand ruler with moving ticks and a pointer at the reference depth.
  c.fillStyle='rgba(19,63,88,.80)';c.fillRect(plotW,sceneTop,w-plotW,h-sceneTop);
@@ -358,11 +409,11 @@ function drawDiver(now=performance.now()){
 }
 function animate(now){
  const dt=lastFrame===null?0:Math.max(0,(now-lastFrame)/1000);lastFrame=now;
- if(s.breathing)syncBreathing(now);advanceDiver(dt);
+ if(s.breathing)syncBreathing(now);advanceDiver(dt);advanceBubbles(dt,now);
  if((s.breathing||Math.abs(s.depth-lastModelDepth)>1e-5)&&now-lastPaint>45){update(false);lastPaint=now}
  sampleLung(now);tilt=reduceMotion?targetTilt:tilt+(targetTilt-tilt)*.14;if(Math.abs(targetTilt-tilt)<.0001)tilt=targetTilt;draw();drawDiver(now);requestAnimationFrame(animate)
 }
-buildControls();$('reset').onclick=()=>{s=initial();diverPos=null;diverVelocity=0;lastFrame=null;dropTimes.clear();resetLungHistory();update();drawDiver()};$('helpBtn').onclick=()=>$('help').showModal();$('closeHelp').onclick=()=>$('help').close();new ResizeObserver(resize).observe($('balance').parentElement);new ResizeObserver(resize).observe($('diver').parentElement);update();resetLungHistory();resize();requestAnimationFrame(animate);
+buildControls();$('reset').onclick=()=>{s=initial();diverPos=null;diverVelocity=0;lastFrame=null;bubbles.length=0;bubbleCredit=0;dropTimes.clear();resetLungHistory();update();drawDiver()};$('helpBtn').onclick=()=>$('help').showModal();$('closeHelp').onclick=()=>$('help').close();new ResizeObserver(resize).observe($('balance').parentElement);new ResizeObserver(resize).observe($('diver').parentElement);update();resetLungHistory();resize();requestAnimationFrame(animate);
 </script>
 </body>
 </html>
