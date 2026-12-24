@@ -46,7 +46,7 @@ Les quatre volumes de flottabilité nette à la surface V₀ sont :
 
 ### Bloc de 15 L
 
-Le volume intérieur est constant. La pression de gonflage p varie entre 50 et 200 bar. La masse d'air vaut 0,9 à 3,6 kg dans le modèle de gaz parfait simplifié. Le volume d'air disponible ramené à la pression ambiante vaut 15 × p/P litres ; la capacité maximale nominale, à la même pression ambiante, vaut 15 × 200/P litres. La case « Air bloc » affiche ces deux valeurs, séparées par un slash. Le bloc vide est une contribution distincte.
+Le volume intérieur est constant. La pression de gonflage p varie entre 50 et 200 bar. La masse d'air vaut 0,9 à 3,6 kg dans le modèle de gaz parfait simplifié. Le volume d'air équivalent au bar de référence (1 bar) vaut 15 × p litres ; la capacité maximale nominale à ce même bar de référence vaut 15 × 200 = 3 000 L. La case « Air bloc » affiche ces deux valeurs, séparées par un slash. Le bloc étant rigide et fermé, ni sa quantité de gaz, ni sa masse d'air, ni son volume équivalent à 1 bar ne dépendent de la pression absolue du milieu. À 150 bar, la case affiche donc 2 250/3 000 L et la masse vaut 2,7 kg, quelle que soit la profondeur. Le bloc vide est une contribution distincte.
 
 ## Immersion et déplacement
 

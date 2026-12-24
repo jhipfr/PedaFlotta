@@ -42,7 +42,7 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 <dialog id="help"><button class="close" id="closeHelp">Fermer</button><h2>Mode d’emploi</h2>
 <p><strong>1. Équiper le plongeur.</strong> Touchez un équipement au-dessus de la balance pour le déposer sur un plateau. Touchez sa case sur la balance pour modifier son réglage ou le retirer.</p>
 <p><strong>2. Lire la balance.</strong> À gauche, ce qui fait flotter ; à droite, ce qui fait couler. La valeur principale est la contribution en kg équivalents. Les totaux et l’aiguille indiquent le déséquilibre.</p>
-<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur d’essai / volume en surface.</li><li>Gilet : volume à la profondeur d’essai / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air disponible / capacité maximale à 200 bar, tous deux ramenés à la pression ambiante. La case du bloc vide indique sa capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
+<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur d’essai / volume en surface.</li><li>Gilet : volume à la profondeur d’essai / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air équivalent à 1 bar / capacité maximale à 200 bar exprimée à 1 bar, indépendamment de la profondeur. La case du bloc vide indique sa capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
 <p><strong>3. Poumons.</strong> Touchez le graphique pour démarrer ou bloquer la respiration. Avec la molette ou un glissement vertical, choisissez le niveau bas, normal ou haut. Vers le haut : davantage d’air ; vers le bas : moins d’air.</p>
 <p><strong>4. Profondeur et milieu.</strong> Utilisez les deux commandes du bandeau inférieur pour modifier la profondeur ou le type d’eau. Le gilet et la combinaison se compriment à la descente.</p>
 <p><strong>5. Sustentation.</strong> Touchez « Sustentation » pour activer le palmage, puis de nouveau pour le désactiver. Observez la remontée ou la descente progressive selon le bilan.</p>
@@ -68,7 +68,8 @@ const BASE_COUNT=2, LIFT_KG=3, DIVER_MASS_KG=75, G=9.81, BODY_HEIGHT_M=1.8;
 const WATER_OPTIONS=[{id:'fresh',rho:1,label:'Eau douce'},{id:'sea',rho:1.025,label:'Eau de mer'},{id:'red',rho:1.04,label:'Mer Rouge'}];
 const initial=()=>({active:new Set(['body','lung']),selected:null,depth:0,rho:1,lung:3,suit:6,tank:3,gas:200,accessories:1.5,ballast:4,bcdQuantity:0,breathing:false,breathCenter:3,breathPhase:0});let s=initial();
 const has=k=>s.active.has(k);const equipment=components.slice(BASE_COUNT).filter(c=>c.key!=='lift');const adjustable=components.slice(BASE_COUNT);
-const gasMass=(bar=s.gas)=>TANK_INTERNAL_L*bar*AIR_DENSITY_KG_L;
+const gasVolume=(bar=s.gas)=>TANK_INTERNAL_L*bar;
+const gasMass=(bar=s.gas)=>gasVolume(bar)*AIR_DENSITY_KG_L;
 function pressure(depth=s.depth){return 1-depth/10}function compression(depth=s.depth){return 1/3+2/(3*pressure(depth))}function bcdVolume(){return clamp(s.bcdQuantity/pressure(),0,20)}
 function changeDepth(d){s.depth=clamp(d,-30,0);s.bcdQuantity=Math.min(s.bcdQuantity,20*pressure());update()}
 function contribution(k){switch(k){case 'body':return -BODY_APPARENT_WEIGHT_KG+(s.rho-1)*BODY_VOLUME_L;case 'lung':return s.lung*s.rho;case 'suit':return s.suit*compression()*s.rho;case 'tank':return -s.tank+(s.rho-1)*TANK_EXTERNAL_L;case 'gas':return -gasMass();case 'accessories':return -s.accessories;case 'ballast':return -s.ballast;case 'bcd':return bcdVolume()*s.rho;case 'lift':return LIFT_KG;default:return 0}}
@@ -79,7 +80,7 @@ function detailVolumes(key){
   case 'suit':return {text:pair(s.suit*compression(),s.suit),label:'Volume à la profondeur / volume de surface'};
   case 'bcd':return {text:pair(bcdVolume(),s.bcdQuantity),label:'Volume à la profondeur / air injecté équivalent surface'};
   case 'tank':return {text:fr(TANK_INTERNAL_L,0)+' L',label:'Capacité intérieure du bloc'};
-  case 'gas':return {text:pair(TANK_INTERNAL_L*s.gas/pressure(),TANK_INTERNAL_L*200/pressure(),0),label:'Volume d’air disponible / capacité maximale à la pression ambiante'};
+  case 'gas':return {text:pair(gasVolume(),gasVolume(200),0),label:'Volume d’air équivalent à 1 bar / capacité maximale à 1 bar'};
   default:return null;
  }
 }
