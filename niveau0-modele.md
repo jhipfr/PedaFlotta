@@ -25,7 +25,7 @@ Ce simulateur pédagogique représente les contributions à la flottabilité sur
 
 ## Pression et volumes
 
-La profondeur d'essai D est comprise entre 0 et 30 m. Le modèle utilise P = 1 + D/10, en bar absolus.
+La profondeur réelle D est la position verticale sous la surface du point de référence du plongeur (sommet de la tête), bornée à zéro lorsque ce point émerge. Le modèle utilise P = 1 + D/10, en bar absolus. La limite de descente est réglable à 10, 20, 30 ou 40 m (30 m par défaut) ; elle ne commande pas un déplacement et ne modifie donc pas la pression à elle seule.
 
 ### Combinaison
 
@@ -38,7 +38,7 @@ Les quatre volumes de flottabilité nette à la surface V₀ sont :
 | 5 mm | 6 L |
 | 7 mm | 9 L |
 
-À la profondeur D, V = V₀ × (1/3 + 2/(3P)). Le volume est ainsi réduit de moitié à 30 m. La case de la balance affiche V/V₀ en litres.
+À la profondeur D, V = V₀ × (1/3 + 2/(3P)). Le volume est ainsi réduit de moitié à 30 m et vaut 46,7 % du volume de surface à 40 m (prolongement de la même loi). La case de la balance affiche V/V₀ en litres.
 
 ### Gilet
 
@@ -56,7 +56,7 @@ Le modèle dynamique utilise une position verticale orientée vers le bas et une
 
     a = −g (B − ρ Vₑ) / 75 − γ v
 
-avec g = 9,81 m/s² et un amortissement simplifié γ = 0,75 s⁻¹ en immersion, ou 2,8 s⁻¹ quand le corps émerge. Le mouvement est intégré par Euler semi-implicite, en sous-pas d'au plus 12 ms. Le fond et la limite supérieure de dessin contraignent la position. La profondeur d'essai demeure indépendante de la position de la silhouette : ce n'est pas une simulation de trajectoire réelle en profondeur.
+avec g = 9,81 m/s² et un amortissement simplifié γ = 0,75 s⁻¹ en immersion, ou 2,8 s⁻¹ quand le corps émerge. Le mouvement est intégré par Euler semi-implicite, en sous-pas d'au plus 12 ms. À chaque sous-pas, le calcul de P, des volumes du gilet et de la combinaison, du bilan B et de la purge automatique éventuelle du gilet est actualisé en fonction de la position. Au maximum de profondeur sélectionné, une butée virtuelle annule uniquement la vitesse descendante ; un bilan positif permet de remonter naturellement. La limite ne peut être placée au-dessus du plongeur pendant son immersion. La position reste indépendante des dimensions de l'écran. La caméra suit le plongeur en conservant une fenêtre verticale d'environ 3 m (adaptée à la largeur disponible) ; les graduations de profondeur sont liées au monde, et la surface sort de l'écran lors de la descente. Le graphique respiratoire reste fixe. Il s'agit d'une simulation simplifiée, sans gestion des procédures de plongée.
 
 ## Références pédagogiques
 

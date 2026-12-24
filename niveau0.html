@@ -24,6 +24,17 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 @media(max-width:670px){.equipment-bank{gap:3px}.add-btn{font-size:10px;padding:5px 2px;min-height:27px}.add-btn .long{display:none}.add-btn .short{display:inline}.layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.settings-head{padding:4px;gap:3px}.environment-controls,.selected-controls{gap:3px}.setting-chip{font-size:10px;padding:5px 4px}.selected-controls strong{font-size:10px}.selected-controls .prev{padding:4px;font-size:11px}.panel{padding:5px 8px;min-height:66px}.suit-options .water-option{font-size:11px}.suit-options .water-option span{font-size:10px}}
 @media(max-width:370px){.selected-controls strong{display:none}.setting-chip{font-size:10px}.add-btn{font-size:9px}}
 @media(max-height:500px){.equipment-bank{gap:3px}.add-btn{padding:3px 2px;min-height:22px;font-size:10px}.panel{padding:3px 8px;min-height:50px;gap:1px}.panel-note{display:none}.control-row button{min-height:24px;padding:2px 6px}.settings-head{min-height:28px;padding-top:2px;padding-bottom:2px}.water-option{padding:4px}.suit-options .water-option{padding:3px}.suit-options .water-option span{font-size:10px}}
+
+.depth-limit{display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0;font-size:12px;color:var(--muted);font-weight:700}
+.depth-limit select{max-width:100%;border:1px solid #b6d2de;border-radius:6px;padding:4px 5px;background:#eef7fb;color:#126582;font-weight:750;font-size:12px}
+.diver-summary.depth-summary{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px;text-align:center;min-height:36px}
+.depth-summary>div{display:flex;flex-direction:column;align-items:center;min-width:0;gap:1px}
+.depth-summary span{font-size:11px;white-space:nowrap}
+.depth-summary strong{font-size:clamp(14px,2vw,22px);color:var(--accent);line-height:1.15}
+.depth-summary[data-type="down"] strong#actualDepth{color:var(--accent)}
+.depth-summary #immersed{font-size:clamp(12px,1.5vw,17px);color:var(--muted)}
+@media(max-width:670px){.depth-limit{font-size:10px;gap:2px}.depth-limit select{font-size:10px;padding:3px 1px}.diver-head{gap:2px}.diver-head .section-title{font-size:11px}.depth-summary span{font-size:9px}.diver-summary.depth-summary{min-height:31px}}
+@media(max-height:500px){.diver-summary.depth-summary{min-height:25px}.depth-limit select{padding:1px 3px}.depth-summary span{font-size:9px}.depth-summary strong{font-size:13px}}
 </style>
 </head>
 <body>
@@ -35,16 +46,16 @@ dialog{background:white;border:1px solid var(--line);border-radius:16px;width:mi
 <div class="canvas-wrap"><canvas id="balance" role="img" aria-label="Balance : contributions qui font flotter à gauche, celles qui font couler à droite."></canvas><div id="weightHits" aria-label="Sélectionner un élément sur les plateaux"></div></div>
 <div class="sr-only"><span id="upTotal">3,0 kg éq.</span><span id="downTotal">2,0 kg éq.</span></div>
 <div class="status" id="status" data-type="up"><div class="status-icon" id="statusIcon">↑</div><div><strong id="statusTitle">Flottabilité positive</strong><p id="statusText"></p></div><div class="net" id="net" data-type="up">+1,0 kg</div></div><p id="balanceAccessible" class="sr-only" aria-live="polite"></p></section>
-<section class="card diver-card" aria-label="Représentation du plongeur"><div class="diver-head"><h2 class="section-title">Le plongeur</h2><small>Déplacement simplifié</small></div><div class="water-wrap"><canvas id="diver" role="img" aria-label="Plongeur plus ou moins immergé selon sa flottabilité"></canvas><button type="button" class="breath-graph-button" id="breathGraphButton" aria-pressed="false" aria-label="Respiration normale — bloquée. Appuyer pour respirer."></button></div><div class="diver-summary" id="diverSummary"><span>Volume immergé</span><strong id="immersed">98,7 %</strong></div></section>
+<section class="card diver-card" aria-label="Représentation du plongeur"><div class="diver-head"><h2 class="section-title">Plongeur</h2><label class="depth-limit" for="maxDepth">Max. <select id="maxDepth" aria-label="Profondeur maximale de descente" title="Limite de descente : ne modifie pas la profondeur actuelle"><option value="10">10 m</option><option value="20">20 m</option><option value="30" selected>30 m</option><option value="40">40 m</option></select></label></div><div class="water-wrap"><canvas id="diver" role="img" aria-label="Plongeur, profondeur réelle et échelle graduée mobile"></canvas><button type="button" class="breath-graph-button" id="breathGraphButton" aria-pressed="false" aria-label="Respiration normale — bloquée. Appuyer pour respirer."></button></div><div class="diver-summary depth-summary" id="diverSummary"><div><span>Profondeur</span><strong id="actualDepth">0,0 m</strong></div><div><span>Immergé</span><strong id="immersed">98,7 %</strong></div></div></section>
 </div></main>
 <div class="dock"><section class="dock-inner" aria-label="Réglages">
-<div class="settings-head"><div class="environment-controls"><button type="button" class="setting-chip" id="tab-depth" aria-pressed="false">Profondeur <span id="v-depth">0 m</span></button><button type="button" class="setting-chip" id="tab-water" aria-pressed="false">Milieu <span id="v-water">Eau douce</span></button></div><div class="selected-controls"><strong id="selectedName"></strong><button class="prev" id="removeSelected" type="button" hidden>Retirer</button><button class="prev" id="closeSettings" type="button" hidden aria-label="Fermer le réglage">×</button></div></div><div id="panels" hidden></div></section></div>
+<div class="settings-head"><div class="environment-controls"><button type="button" class="setting-chip" id="tab-water" aria-pressed="false">Milieu <span id="v-water">Eau douce</span></button></div><div class="selected-controls"><strong id="selectedName"></strong><button class="prev" id="removeSelected" type="button" hidden>Retirer</button><button class="prev" id="closeSettings" type="button" hidden aria-label="Fermer le réglage">×</button></div></div><div id="panels" hidden></div></section></div>
 <dialog id="help"><button class="close" id="closeHelp">Fermer</button><h2>Mode d’emploi</h2>
 <p><strong>1. Équiper le plongeur.</strong> Touchez un équipement au-dessus de la balance pour le déposer sur un plateau. Touchez sa case sur la balance pour modifier son réglage ou le retirer.</p>
 <p><strong>2. Lire la balance.</strong> À gauche, ce qui fait flotter ; à droite, ce qui fait couler. La valeur principale est la contribution en kg équivalents. Les totaux et l’aiguille indiquent le déséquilibre.</p>
-<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur d’essai / volume en surface.</li><li>Gilet : volume à la profondeur d’essai / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air équivalent à 1 bar / capacité maximale à 200 bar exprimée à 1 bar, indépendamment de la profondeur. La case du bloc vide indique sa capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
+<p><strong>Volumes dans les cases :</strong></p><ul><li>Combinaison : volume à la profondeur réelle / volume en surface.</li><li>Gilet : volume à la profondeur réelle / volume d’air injecté ramené à la surface.</li><li>Air bloc : volume d’air équivalent à 1 bar / capacité maximale à 200 bar exprimée à 1 bar, indépendamment de la profondeur. La case du bloc vide indique sa capacité intérieure de 15 L.</li><li>Poumons : volume d’air instantané.</li></ul>
 <p><strong>3. Poumons.</strong> Touchez le graphique pour démarrer ou bloquer la respiration. Avec la molette ou un glissement vertical, choisissez le niveau bas, normal ou haut. Vers le haut : davantage d’air ; vers le bas : moins d’air.</p>
-<p><strong>4. Profondeur et milieu.</strong> Utilisez les deux commandes du bandeau inférieur pour modifier la profondeur ou le type d’eau. Le gilet et la combinaison se compriment à la descente.</p>
+<p><strong>4. Profondeur et milieu.</strong> Choisissez la profondeur maximale (10, 20, 30 ou 40 m) en haut de la zone plongeur. Ce réglage est une limite, pas une consigne de déplacement. Le plongeur descend ou remonte selon son bilan de flottabilité et son inertie ; l’échelle graduée accompagne son mouvement. Le gilet et la combinaison se compriment en fonction de sa profondeur réelle. Le bandeau inférieur permet de choisir le type d’eau. Pour choisir une limite moins profonde que la position actuelle, faites d’abord remonter le plongeur.</p>
 <p><strong>5. Sustentation.</strong> Touchez « Sustentation » pour activer le palmage, puis de nouveau pour le désactiver. Observez la remontée ou la descente progressive selon le bilan.</p>
 <p><a href="niveau0-modele.md" target="_blank" rel="noopener">Hypothèses du modèle (Markdown)</a></p></dialog>
 <script>
@@ -66,12 +77,14 @@ const BREATH_MODES=[{center:1.5,label:'Respiration basse'},{center:3,label:'Resp
 const SUIT_OPTIONS=[{label:'Shorty',litres:1},{label:'3 mm',litres:3},{label:'5 mm',litres:6},{label:'7 mm',litres:9}];
 const BASE_COUNT=2, LIFT_KG=3, DIVER_MASS_KG=75, G=9.81, BODY_HEIGHT_M=1.8;
 const WATER_OPTIONS=[{id:'fresh',rho:1,label:'Eau douce'},{id:'sea',rho:1.025,label:'Eau de mer'},{id:'red',rho:1.04,label:'Mer Rouge'}];
-const initial=()=>({active:new Set(['body','lung']),selected:null,depth:0,rho:1,lung:3,suit:6,tank:3,gas:200,accessories:1.5,ballast:4,bcdQuantity:0,breathing:false,breathCenter:3,breathPhase:0});let s=initial();
+const initial=()=>({active:new Set(['body','lung']),selected:null,depth:0,maxDepth:30,rho:1,lung:3,suit:6,tank:3,gas:200,accessories:1.5,ballast:4,bcdQuantity:0,breathing:false,breathCenter:3,breathPhase:0});let s=initial();
 const has=k=>s.active.has(k);const equipment=components.slice(BASE_COUNT).filter(c=>c.key!=='lift');const adjustable=components.slice(BASE_COUNT);
 const gasVolume=(bar=s.gas)=>TANK_INTERNAL_L*bar;
 const gasMass=(bar=s.gas)=>gasVolume(bar)*AIR_DENSITY_KG_L;
-function pressure(depth=s.depth){return 1-depth/10}function compression(depth=s.depth){return 1/3+2/(3*pressure(depth))}function bcdVolume(){return clamp(s.bcdQuantity/pressure(),0,20)}
-function changeDepth(d){s.depth=clamp(d,-30,0);s.bcdQuantity=Math.min(s.bcdQuantity,20*pressure());update()}
+function pressure(depth=s.depth){return 1+depth/10}function compression(depth=s.depth){return 1/3+2/(3*pressure(depth))}function bcdVolume(){return clamp(s.bcdQuantity/pressure(),0,20)}
+// The depth limit does not move the diver or change pressure by itself.
+function setMaxDepth(d){if([10,20,30,40].includes(d)&&d>=s.depth)s.maxDepth=d;update()}
+function syncDepth(){s.depth=Math.max(0,diverPos);s.bcdQuantity=Math.min(s.bcdQuantity,20*pressure())}
 function contribution(k){switch(k){case 'body':return -BODY_APPARENT_WEIGHT_KG+(s.rho-1)*BODY_VOLUME_L;case 'lung':return s.lung*s.rho;case 'suit':return s.suit*compression()*s.rho;case 'tank':return -s.tank+(s.rho-1)*TANK_EXTERNAL_L;case 'gas':return -gasMass();case 'accessories':return -s.accessories;case 'ballast':return -s.ballast;case 'bcd':return bcdVolume()*s.rho;case 'lift':return LIFT_KG;default:return 0}}
 function detailVolumes(key){
  const pair=(a,b,n=1)=>fr(a,n)+'/'+fr(b,n)+' L';
@@ -98,12 +111,11 @@ function buildControls(){
  $('panels').innerHTML=equipment.filter(c=>c.key!=='suit').map(sliderPanel).join('')+
  '<div class="panel" id="panel-suit" hidden><div class="readout"><label>Combinaison</label><output id="o-suit"></output></div><div class="water-options suit-options" role="radiogroup" aria-label="Épaisseur de la combinaison">'+SUIT_OPTIONS.map((o,i)=>'<label class="water-option"><input type="radio" name="suit" id="suit-'+i+'" value="'+o.litres+'"><strong>'+o.label+'</strong><span>+'+o.litres+' L</span></label>').join('')+'</div><p class="panel-note" id="note-suit"></p></div>'+
  '<div class="panel" id="panel-lift" hidden><div class="readout"><label>Palmage · sustentation</label><output>+3,0 kg</output></div><p class="panel-note">Poussée verticale équivalente exercée par les palmes.</p></div>'+
-`<div class="panel" id="panel-depth" hidden><div class="readout"><label for="depth">Profondeur d’essai</label><output id="depthOut">0 m</output></div><input id="depth" class="slider" type="range" min="-30" max="0" step="1" value="0"><div class="subvals"><span>Pression <strong id="pressure">1,0 bar</strong></span><span>Néoprène <strong id="compression">100 %</strong></span></div><div class="control-row"><button id="descend">↓ Descendre 5 m</button><button id="ascend">↑ Monter 5 m</button></div></div>
- <div class="panel" id="panel-water" hidden><div class="water-options" role="radiogroup" aria-label="Milieu"><label class="water-option"><input type="radio" name="water" id="water-fresh" value="1"><span>Eau douce</span></label><label class="water-option"><input type="radio" name="water" id="water-sea" value="1.025"><span>Eau de mer</span></label><label class="water-option"><input type="radio" name="water" id="water-red" value="1.04"><span>Mer Rouge</span></label></div><p class="panel-note" id="rho">Masse volumique : 1,000 kg/L</p></div>`;
+` <div class="panel" id="panel-water" hidden><div class="water-options" role="radiogroup" aria-label="Milieu"><label class="water-option"><input type="radio" name="water" id="water-fresh" value="1"><span>Eau douce</span></label><label class="water-option"><input type="radio" name="water" id="water-sea" value="1.025"><span>Eau de mer</span></label><label class="water-option"><input type="radio" name="water" id="water-red" value="1.04"><span>Mer Rouge</span></label></div><p class="panel-note" id="rho">Masse volumique : 1,000 kg/L</p></div>`;
  for(const c of adjustable){$('add-'+c.key).onclick=()=>addEquipment(c.key);$('hit-'+c.key).onclick=()=>select(c.key);const e=$('s-'+c.key);if(e)e.oninput=()=>{if(c.key==='bcd')s.bcdQuantity=Number(e.value)*pressure();else s[c.key]=Number(e.value);update()}}
  for(let i=0;i<SUIT_OPTIONS.length;i++)$('suit-'+i).onchange=e=>{if(e.target.checked){s.suit=SUIT_OPTIONS[i].litres;update()}};
- $('tab-depth').onclick=()=>select('depth');$('tab-water').onclick=()=>select('water');$('removeSelected').onclick=()=>removeEquipment(s.selected);$('closeSettings').onclick=()=>select(null);
- $('bcdFill').onclick=()=>{s.bcdQuantity=clamp(bcdVolume()+1,0,20)*pressure();update()};$('bcdPurge').onclick=()=>{s.bcdQuantity=clamp(bcdVolume()-1,0,20)*pressure();update()};$('depth').oninput=e=>changeDepth(Number(e.target.value));$('descend').onclick=()=>changeDepth(s.depth-5);$('ascend').onclick=()=>changeDepth(s.depth+5);for(const w of WATER_OPTIONS){$('water-'+w.id).onchange=e=>{if(e.target.checked){s.rho=w.rho;update()}}}bindBreathingControls();
+ $('maxDepth').onchange=e=>setMaxDepth(Number(e.target.value));$('tab-water').onclick=()=>select('water');$('removeSelected').onclick=()=>removeEquipment(s.selected);$('closeSettings').onclick=()=>select(null);
+ $('bcdFill').onclick=()=>{s.bcdQuantity=clamp(bcdVolume()+1,0,20)*pressure();update()};$('bcdPurge').onclick=()=>{s.bcdQuantity=clamp(bcdVolume()-1,0,20)*pressure();update()};for(const w of WATER_OPTIONS){$('water-'+w.id).onchange=e=>{if(e.target.checked){s.rho=w.rho;update()}}}bindBreathingControls();
 }
 function select(key){s.selected=key;update()}
 function addEquipment(key){if(key==='lift'&&has(key)){removeEquipment(key);return}if(!has(key)){s.active.add(key);dropTimes.set(key,performance.now())}select(key)}
@@ -141,17 +153,17 @@ function bindBreathingControls(){
 }
 function breathingVolume(center,elapsed){return center+BREATH_AMPLITUDE*Math.sin(elapsed*2*Math.PI/BREATH_PERIOD_MS)}
 function update(announce=true){const t=totals(),diff=t.up-t.down,im=immersion(diff);const type=diff<-.005?'down':diff>.005?'up':'neutral';
- $('upTotal').innerHTML=fr(t.up,1)+' <span>kg éq.</span>';$('downTotal').innerHTML=fr(t.down,1)+' <span>kg éq.</span>';$('status').dataset.type=type;$('net').dataset.type=type;$('statusIcon').textContent=type==='neutral'?'=':type==='up'?'↑':'↓';$('statusTitle').textContent=type==='neutral'?'Équilibre':type==='up'?'Flottabilité positive':'Flottabilité négative';$('statusText').textContent=type==='neutral'?'Les contributions se compensent.':type==='up'?'Le plongeur flotte.':'Le plongeur coule.';$('net').textContent=signed(diff)+' kg';$('diverSummary').dataset.type=type;
- const depthText=(s.depth===0?'0':String(s.depth).replace('-','−'))+' m';$('depthOut').textContent=depthText;$('depth').value=s.depth;$('pressure').textContent=fr(pressure())+' bar';$('compression').textContent=fr(compression()*100,0)+' %';$('ascend').disabled=s.depth>=0;$('descend').disabled=s.depth<=-30;$('v-depth').textContent=depthText;
+ $('upTotal').innerHTML=fr(t.up,1)+' <span>kg éq.</span>';$('downTotal').innerHTML=fr(t.down,1)+' <span>kg éq.</span>';$('status').dataset.type=type;$('net').dataset.type=type;$('statusIcon').textContent=type==='neutral'?'=':type==='up'?'↑':'↓';$('statusTitle').textContent=type==='neutral'?'Équilibre':type==='up'?'Flottabilité positive':'Flottabilité négative';$('statusText').textContent=type==='neutral'?'Les contributions se compensent.':type==='up'?'Tendance à remonter.':'Tendance à descendre.';$('net').textContent=signed(diff)+' kg';$('diverSummary').dataset.type=type;
+ $('maxDepth').value=String(s.maxDepth);for(const option of $('maxDepth').options)option.disabled=Number(option.value)<s.depth;
  const graphButton=$('breathGraphButton'),mode=currentBreathMode();const graphLabel=mode.label+' — '+(s.breathing?'en cours. Appuyer pour bloquer':'bloquée. Appuyer pour respirer')+'. Molette ou glissement vertical : changer le niveau.';if(graphButton.getAttribute('aria-label')!==graphLabel){graphButton.setAttribute('aria-label',graphLabel);graphButton.setAttribute('aria-pressed',String(s.breathing));graphButton.title=graphLabel}const medium=WATER_OPTIONS.find(w=>w.rho===s.rho)||WATER_OPTIONS[0];for(const w of WATER_OPTIONS)$('water-'+w.id).checked=w.rho===s.rho;$('rho').textContent='Masse volumique : '+fr(s.rho,3)+' kg/L';$('v-water').textContent=medium.label;
  for(const c of adjustable){const active=has(c.key),button=$('add-'+c.key),hit=$('hit-'+c.key);button.disabled=active&&c.key!=='lift';button.classList.toggle('added',active&&c.key!=='lift');button.setAttribute('aria-pressed',String(active));hit.hidden=!active;hit.setAttribute('aria-pressed',String(s.selected===c.key));const detail=detailVolumes(c.key);hit.title='Régler '+c.name+(detail?' · '+detail.label+' : '+detail.text:'');$('panel-'+c.key).hidden=s.selected!==c.key;const e=$('s-'+c.key);if(e){const value=c.key==='bcd'?bcdVolume():s[c.key];e.value=value;$('o-'+c.key).textContent=fr(value,c.digits??1)+' '+c.unit}}
  for(let i=0;i<SUIT_OPTIONS.length;i++)$('suit-'+i).checked=s.suit===SUIT_OPTIONS[i].litres;$('o-suit').textContent=fr(s.suit,0)+' L en surface';
- $('panels').hidden=s.selected===null;for(const k of ['depth','water']){$('tab-'+k).classList.toggle('active',s.selected===k);$('tab-'+k).setAttribute('aria-pressed',String(s.selected===k));$('panel-'+k).hidden=s.selected!==k}
+ $('panels').hidden=s.selected===null;for(const k of ['water']){$('tab-'+k).classList.toggle('active',s.selected===k);$('tab-'+k).setAttribute('aria-pressed',String(s.selected===k));$('panel-'+k).hidden=s.selected!==k}
  const selected=adjustable.find(c=>c.key===s.selected);$('selectedName').textContent=selected?selected.name:'';$('removeSelected').hidden=!selected;$('closeSettings').hidden=s.selected===null;
  $('note-gas').textContent='Bouteille de 15 L · air à 1,2 g/L · masse d’air : '+fr(gasMass(),1)+' kg';$('note-suit').textContent='À cette profondeur : '+fr(s.suit*compression(),2)+' L · '+fr(compression()*100,0)+' % du volume surface.';$('bcdFill').disabled=bcdVolume()>=19.999;$('bcdPurge').disabled=bcdVolume()<=.001;
- if(announce)$('balanceAccessible').textContent=$('statusTitle').textContent+' : '+signed(diff)+' kg équivalents, volume immergé à l’équilibre '+fr(im.immersed,1)+' %. ';canvasState=t;targetTilt=type==='neutral'?0:clamp(diff/8,-1,1)*.20;diverState={diff,im,type};
+ if(announce)$('balanceAccessible').textContent=$('statusTitle').textContent+' : '+signed(diff)+' kg équivalents, volume immergé à l’équilibre '+fr(im.immersed,1)+' %. ';canvasState=t;targetTilt=type==='neutral'?0:clamp(diff/8,-1,1)*.20;lastModelDepth=s.depth;
 }
-const canvas=$('balance'),ctx=canvas.getContext('2d'),waterCanvas=$('diver'),dctx=waterCanvas.getContext('2d');let canvasState={entries:[],up:0,down:0},diverState={diff:1,im:immersion(1),type:'up'},targetTilt=.025,tilt=.025,cssW=0,cssH=0,dw=0,dh=0,diverPos=null,diverVelocity=0,breathStart=0,lastPaint=0,lastFrame=null;const dropTimes=new Map();const LUNG_HISTORY_MS=16000;let lungHistory=[],lastHistorySample=-Infinity;
+const canvas=$('balance'),ctx=canvas.getContext('2d'),waterCanvas=$('diver'),dctx=waterCanvas.getContext('2d');let canvasState={entries:[],up:0,down:0},targetTilt=.025,tilt=.025,cssW=0,cssH=0,dw=0,dh=0,diverPos=null,diverVelocity=0,breathStart=0,lastPaint=0,lastFrame=null,lastModelDepth=0;const dropTimes=new Map();const LUNG_HISTORY_MS=16000;let lungHistory=[],lastHistorySample=-Infinity;
 function resetLungHistory(now=performance.now()){lungHistory=[{t:now-LUNG_HISTORY_MS,v:s.lung},{t:now,v:s.lung}];lastHistorySample=now}
 function sampleLung(now){if(now-lastHistorySample<80)return;lastHistorySample=now;lungHistory.push({t:now,v:s.lung});while(lungHistory.length>2&&lungHistory[1].t<now-LUNG_HISTORY_MS)lungHistory.shift()}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -263,11 +275,11 @@ function drawHuman(c,scale,x,y,now=performance.now()){
  c.restore();
 }
 
-function drawBreathGraph(c,w,surface){
+function drawBreathGraph(c,w,graphHeight){
  // Rolling 16-second trace. A fixed scale of 1–5 L makes the three breathing modes directly comparable.
- const small=w<250,fs=small?Math.max(9,Math.min(11,Math.floor(w/14))):12,top=small?19:23,chartBottom=Math.min(surface-4,Math.max(50,Math.floor(surface*.55))),left=small?20:27,right=w-7,bottom=chartBottom-11;
+ const small=w<250,fs=small?Math.max(9,Math.min(11,Math.floor(w/14))):12,top=small?19:23,chartBottom=graphHeight-3,left=small?20:27,right=w-7,bottom=chartBottom-11;
  $('breathGraphButton').style.height=Math.max(22,chartBottom)+'px';
- text(c,currentBreathMode().label,6,8,'700 '+fs+'px system-ui','#28617b','left');const ix=w-8,iy=8;c.fillStyle='#116584';if(s.breathing){c.fillRect(ix-5,iy-4,2.5,8);c.fillRect(ix,iy-4,2.5,8)}else{c.beginPath();c.moveTo(ix-5,iy-5);c.lineTo(ix+2,iy);c.lineTo(ix-5,iy+5);c.closePath();c.fill()}if(!small)text(c,fr(s.lung,2)+' L',w-27,8,'750 '+fs+'px system-ui','#116584','right');
+ text(c,currentBreathMode().label,6,8,'700 '+fs+'px system-ui','#28617b','left');const ix=w-8,iy=8;c.fillStyle='#116584';if(s.breathing){c.fillRect(ix-5,iy-4,2.5,8);c.fillRect(ix,iy-4,2.5,8)}else{c.beginPath();c.moveTo(ix-5,iy-5);c.lineTo(ix+2,iy);c.lineTo(ix-5,iy+5);c.closePath();c.fill()}if(!small)text(c,fr(s.lung,2)+' L',w-27,8,'700 '+fs+'px system-ui','#116584','right');
  if(bottom-top<6||right-left<25)return;
  const y=v=>bottom-(v-1)*(bottom-top)/4;
  for(const val of (bottom-top<22?[1,5]:[1,3,5])){line(c,left,y(val),right,y(val),val===3?'#8ebacb':'#c3dbe5',val===3?1.2:.8);text(c,String(val),left-5,y(val),`600 ${fs-1}px system-ui`,'#537487','right')}
@@ -276,42 +288,80 @@ function drawBreathGraph(c,w,surface){
  c.save();c.beginPath();c.rect(left,top,right-left,bottom-top);c.clip();c.beginPath();let first=true;for(const sample of lungHistory){const xx=x(sample.t),yy=y(sample.v);if(first){c.moveTo(xx,yy);first=false}else c.lineTo(xx,yy)}c.lineTo(right,y(s.lung));c.strokeStyle='#087e9d';c.lineWidth=small?1.65:2.1;c.lineJoin='round';c.lineCap='round';c.stroke();c.restore();
  circle(c,right,y(s.lung),small?2:2.5,'#087e9d');text(c,'−16 s',left,bottom+7,`500 ${fs-1}px system-ui`,'#537487','left');text(c,'0 s',right,bottom+7,'500 '+(fs-1)+'px system-ui','#537487','right');if(small&&w>=122)text(c,fr(s.lung,2)+' L',(left+right)/2,bottom+7,'700 '+(fs-1)+'px system-ui','#116584');
 }
-// A small physical model, with the drawing as a bounded water column, not the depth control.
-function diverGeometry(w=dw,h=dh){
- const surface=Math.max(26,h*.39),fins=has('lift')||equipment.some(e=>has(e.key)),foot=fins?210:191;
- const scale=Math.max(.08,Math.min(w/108,(h-surface-22)/235,Math.max(.08,(surface*.45-4)/75))),pxPerM=scale*190/BODY_HEIGHT_M,cx=w/2-(has('tank')?7*scale:0),bottom=h-13;
- const chartBottom=Math.min(surface-4,Math.max(50,Math.floor(surface*.55)));const minPos=(Math.max(3,Math.min(surface-3,chartBottom+3))-surface)/pxPerM,maxPos=Math.max(minPos,(bottom-foot*scale-surface)/pxPerM);
- return {surface,scale,pxPerM,cx,bottom,foot,minPos,maxPos}
-}
-function advanceDiver(dt,geo){
- const {minPos,maxPos}=geo;
- if(diverPos===null){diverPos=clamp(-diverState.im.height*BODY_HEIGHT_M/190,minPos,maxPos);diverVelocity=0}
- if(dt<=0){diverPos=clamp(diverPos,minPos,maxPos);return}
- // Semi-implicit Euler, with short substeps. Fully submerged force = balance difference × g;
- // as the head emerges, the corresponding portion of displaced water is lost.
- let remaining=Math.min(dt,.10);
- while(remaining>1e-8){const step=Math.min(remaining,.012);remaining-=step;const emerged=volumeAtHeight(Math.max(0,-diverPos*190/BODY_HEIGHT_M)).emerge;
-  const submergedNet=diverState.diff-s.rho*emerged,drag=diverPos<0?2.8:.75,accel=-G*submergedNet/DIVER_MASS_KG-drag*diverVelocity;
+// Physical position (head) in metres, positive downward; camera coordinates never constrain motion.
+function advanceDiver(dt){
+ if(diverPos===null){const t=totals();diverPos=-immersion(t.up-t.down).height*BODY_HEIGHT_M/190;diverVelocity=0;syncDepth()}
+ let remaining=Math.min(Math.max(0,dt),.10);
+ while(remaining>1e-8){
+  const step=Math.min(remaining,.012);remaining-=step;
+  const emerged=volumeAtHeight(Math.max(0,-diverPos*190/BODY_HEIGHT_M)).emerge;
+  const t=totals(),submergedNet=t.up-t.down-s.rho*emerged,drag=diverPos<0?2.8:.75;
+  const accel=-G*submergedNet/DIVER_MASS_KG-drag*diverVelocity;
   diverVelocity+=accel*step;diverPos+=diverVelocity*step;
-  if(diverPos>=maxPos){diverPos=maxPos;if(diverVelocity>0)diverVelocity=0}
-  if(diverPos<=minPos){diverPos=minPos;if(diverVelocity<0)diverVelocity=0}
+  if(diverPos>=s.maxDepth){diverPos=s.maxDepth;if(diverVelocity>0)diverVelocity=0}
+  if(diverPos<=-BODY_HEIGHT_M){diverPos=-BODY_HEIGHT_M;if(diverVelocity<0)diverVelocity=0}
+  // Refresh Boyle compression and automatic purge before evaluating the next substep.
+  syncDepth();
  }
 }
-function drawDiver(dt=0,now=performance.now()){
- if(!dw||!dh)return;const w=dw,h=dh,c=dctx,geo=diverGeometry(w,h),{surface,scale,pxPerM,cx,bottom}=geo;
- advanceDiver(dt,geo);const diverY=surface+diverPos*pxPerM,actual=volumeAtHeight(Math.max(0,-diverPos*190/BODY_HEIGHT_M));
- $('immersed').textContent=fr(actual.immersed,1)+' %';const isDown=diverVelocity>.035||(diverState.diff<0&&diverPos>=geo.maxPos-.008);
- c.clearRect(0,0,w,h);const sky=c.createLinearGradient(0,0,0,surface);sky.addColorStop(0,'#e5f4fb');sky.addColorStop(1,'#f5fbfd');c.fillStyle=sky;c.fillRect(0,0,w,surface);drawBreathGraph(c,w,surface);const water=c.createLinearGradient(0,surface,0,h);water.addColorStop(0,'#afe0ec');water.addColorStop(.24,'#8bd2e4');water.addColorStop(1,'#2d8ab4');c.fillStyle=water;c.fillRect(0,surface,w,h-surface);
- c.fillStyle='#237ca28c';c.beginPath();c.moveTo(0,h-11);c.quadraticCurveTo(w*.22,h-15,w*.45,h-10);c.quadraticCurveTo(w*.75,h-5,w,h-12);c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fill();
- // A faint water grid helps read the immersion, without representing a depth scale.
- for(let k=1;k<=3;k++){const yy=surface+(h-surface)*k/4;line(c,4,yy,w-4,yy,'rgba(239,250,255,.23)',1)}
- drawHuman(c,scale,cx,diverY,now);
- // Tint only the part under water; the surface cuts across the figure.
- c.fillStyle='rgba(12,112,168,.14)';c.fillRect(0,surface,w,h-surface);line(c,0,surface,w,surface,'#f2fcff',2);line(c,0,surface+2,w,surface+2,'#207fa4',1.1);
- text(c,'Surface',6,surface-8,`650 ${w<160?10:12}px system-ui`,'#28617b','left');
- if(isDown||diverVelocity<-.035){text(c,isDown?'Coule':'Remonte',w-6,Math.max(surface+13,bottom-5),`750 ${w<160?10:12}px system-ui`,'#fff','right')}
+function diverGeometry(w=dw,h=dh){
+ const rulerW=w<180?32:42,plotW=Math.max(20,w-rulerW);
+ const maxPxPerM=Math.max(8,(plotW-8)/107*190/BODY_HEIGHT_M);
+ // Keep a nominal 3 m water-scene window, reserving room for the permanently visible graph.
+ const baseGraph=Math.min(104,Math.max(32,h*.22));
+ const sceneTop=Math.min(h*.46,Math.max(baseGraph,h-3*maxPxPerM)),sceneH=Math.max(1,h-sceneTop);
+ const pxPerM=Math.min(sceneH/3,maxPxPerM),scale=pxPerM*BODY_HEIGHT_M/190,span=sceneH/pxPerM;
+ const fins=has('lift')||equipment.some(e=>has(e.key)),visualHeight=(fins?210:191)*BODY_HEIGHT_M/190;
+ const head=diverPos??0,viewTop=clamp(-.55,head+visualHeight+.17-span,head-.12);
+ return {rulerW,plotW,sceneTop,pxPerM,scale,span,viewTop,cx:plotW/2-(has('tank')?4*scale:0)};
 }
-function animate(now){const dt=lastFrame===null?0:Math.max(0,(now-lastFrame)/1000);lastFrame=now;if(s.breathing){syncBreathing(now);if(now-lastPaint>45){update(false);lastPaint=now}}sampleLung(now);tilt=reduceMotion?targetTilt:tilt+(targetTilt-tilt)*.14;if(Math.abs(targetTilt-tilt)<.0001)tilt=targetTilt;draw();drawDiver(dt,now);requestAnimationFrame(animate)}
+function drawDiver(now=performance.now()){
+ if(!dw||!dh)return;if(diverPos===null)advanceDiver(0);
+ const w=dw,h=dh,c=dctx,geo=diverGeometry(w,h),{plotW,sceneTop,pxPerM,scale,span,viewTop,cx}=geo;
+ const y=d=>sceneTop+(d-viewTop)*pxPerM,surface=y(0),diverY=y(diverPos),waterTop=clamp(surface,sceneTop,h);
+ const actual=volumeAtHeight(Math.max(0,-diverPos*190/BODY_HEIGHT_M));
+ $('actualDepth').textContent=fr(s.depth,1)+' m';$('immersed').textContent=fr(actual.immersed,1)+' %';
+ const atLimit=s.depth>=s.maxDepth-1e-6&&diverVelocity>=-.035;
+ c.clearRect(0,0,w,h);
+ // Fixed graph area; the camera translates the scene underneath it.
+ c.fillStyle='#e8f4fa';c.fillRect(0,0,w,sceneTop);drawBreathGraph(c,w,sceneTop);
+ c.save();c.beginPath();c.rect(0,sceneTop,w,h-sceneTop);c.clip();
+ c.fillStyle='#f0f9fc';c.fillRect(0,sceneTop,w,h-sceneTop);
+ if(waterTop<h){
+  const water=c.createLinearGradient(0,waterTop,0,h);
+  const shade=clamp(viewTop/15,0,1),mix=(a,b)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*shade)).join(',')+')';
+  water.addColorStop(0,mix([175,224,236],[81,153,184]));
+  water.addColorStop(1,mix([45,138,180],[32,87,124]));
+  c.fillStyle=water;c.fillRect(0,waterTop,w,h-waterTop);
+ }
+ // Depth graduations are anchored to the world, not to the moving camera.
+ const first=Math.max(0,Math.ceil(viewTop*2)/2),last=viewTop+span;
+ for(let d=first;d<=last+1e-6;d+=.5){if(d>0&&Number.isInteger(d))line(c,0,y(d),plotW,y(d),'rgba(239,250,255,.25)',.9)}
+ if(s.maxDepth>=viewTop&&s.maxDepth<=last){
+  const yy=y(s.maxDepth);c.save();c.setLineDash([5,4]);line(c,0,yy,plotW,yy,'#f3ce78',1.4);c.restore();
+ }
+ drawHuman(c,scale,cx,diverY,now);
+ if(waterTop<h){c.fillStyle='rgba(12,112,168,.14)';c.fillRect(0,waterTop,plotW,h-waterTop)}
+ if(surface>=sceneTop&&surface<=h){line(c,0,surface,plotW,surface,'#f2fcff',2);line(c,0,surface+2,plotW,surface+2,'#207fa4',1.1);text(c,'Surface',5,Math.max(sceneTop+7,surface-8),`600 ${w<160?9:11}px system-ui`,'#28617b','left')}
+ // Right-hand ruler with moving ticks and a pointer at the reference depth.
+ c.fillStyle='rgba(19,63,88,.80)';c.fillRect(plotW,sceneTop,w-plotW,h-sceneTop);
+ for(let d=first;d<=last+1e-6;d+=.5){
+  const yy=y(d),major=Number.isInteger(d);line(c,plotW,yy,plotW+(major?8:4),yy,'#d4ebf6',major?1.2:.8);
+  if(major&&yy>=sceneTop+6&&yy<=h-6)text(c,fr(d,0)+' m',w-3,yy,`600 ${w<180?9:11}px system-ui`,'#fff','right');
+ }
+ if(s.maxDepth>=viewTop&&s.maxDepth<=last)line(c,plotW,y(s.maxDepth),plotW+8,y(s.maxDepth),'#f3ce78',1.6);
+ const markerY=y(s.depth);if(markerY>=sceneTop&&markerY<=h){c.beginPath();c.moveTo(plotW-6,markerY);c.lineTo(plotW,markerY-4);c.lineTo(plotW,markerY+4);c.closePath();c.fillStyle='#fff';c.fill()}
+ c.restore();
+ const motion=atLimit?'Limite atteinte':diverVelocity>.035?'Descend':diverVelocity<-.035?'Remonte':'';
+ if(motion){const fs=w<180?9:11;c.font='700 '+fs+'px system-ui';const width=Math.min(plotW-6,c.measureText(motion).width+10);rr(c,3,h-19,width,16,5,'#184761d9');text(c,motion,8,h-11,'700 '+fs+'px system-ui','#fff','left')}
+ line(c,0,sceneTop,w,sceneTop,'#a8cbd9',1);
+}
+function animate(now){
+ const dt=lastFrame===null?0:Math.max(0,(now-lastFrame)/1000);lastFrame=now;
+ if(s.breathing)syncBreathing(now);advanceDiver(dt);
+ if((s.breathing||Math.abs(s.depth-lastModelDepth)>1e-5)&&now-lastPaint>45){update(false);lastPaint=now}
+ sampleLung(now);tilt=reduceMotion?targetTilt:tilt+(targetTilt-tilt)*.14;if(Math.abs(targetTilt-tilt)<.0001)tilt=targetTilt;draw();drawDiver(now);requestAnimationFrame(animate)
+}
 buildControls();$('reset').onclick=()=>{s=initial();diverPos=null;diverVelocity=0;lastFrame=null;dropTimes.clear();resetLungHistory();update();drawDiver()};$('helpBtn').onclick=()=>$('help').showModal();$('closeHelp').onclick=()=>$('help').close();new ResizeObserver(resize).observe($('balance').parentElement);new ResizeObserver(resize).observe($('diver').parentElement);update();resetLungHistory();resize();requestAnimationFrame(animate);
 </script>
 </body>
